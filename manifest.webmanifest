@@ -1,0 +1,13 @@
+{
+  "name": "Karmakand by Kandarp",
+  "short_name": "Karmakand",
+  "description": "Vedic Karmakand & Jyotish – Kandarp Pathak, Vasad",
+  "start_url": "./index.html#/home",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#e8761f",
+  "theme_color": "#e2711d",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

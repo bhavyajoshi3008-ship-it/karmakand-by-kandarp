@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Karmakand by Kandarp | Vedic Karmakand &amp; Jyotish – Vasad</title>
+  <meta name="description" content="Karmakand by Kandarp – Kandarp Pathak, Vasad. Navchandi Yajna, Vastu Shanti, Janmakshar, Vastu Shastra guidance, sanskar, katha, shraddha and all religious rituals with shastrokt vidhi. Book on WhatsApp." />
+  <meta name="theme-color" content="#E2711D" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Karmakand by Kandarp – Vedic Karmakand & Jyotish" />
+  <meta property="og:description" content="Navchandi, Vastu Shanti, Janmakshar, Vastu guidance and all religious rituals – Kandarp Pathak, Vasad." />
+  <meta property="og:image" content="gallery/yagna/havan-kund.jpg" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="manifest" href="manifest.webmanifest" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+Devanagari:wght@400;600;700&family=Noto+Serif+Gujarati:wght@400;600;700&family=Tiro+Devanagari+Hindi&family=Tiro+Devanagari+Sanskrit&display=swap" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Manuscript background layers -->
+  <div class="bg-paper" aria-hidden="true"></div>
+  <div class="bg-om" aria-hidden="true">
+    <svg class="mandala" viewBox="0 0 400 400" aria-hidden="true"></svg>
+    <span class="om-glyph">ॐ</span>
+  </div>
+  <div class="bg-vignette" aria-hidden="true"></div>
+
+  <!-- Top bar -->
+  <header class="topbar">
+    <a href="#/home" class="brand" aria-label="Home">
+      <span class="brand-om gi gi-sm">ॐ</span>
+      <span class="brand-text">
+        <strong data-t="brand">Karmakand by Kandarp</strong>
+        <small data-t="name">Kandarp Pathak</small>
+      </span>
+    </a>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" data-lang="en" lang="en">EN</button>
+      <button type="button" data-lang="hi" lang="hi">हिं</button>
+      <button type="button" data-lang="gu" lang="gu">ગુ</button>
+    </div>
+  </header>
+
+  <main id="app">
+    <section class="page" id="page-home" data-page="home"></section>
+    <section class="page" id="page-karmakand" data-page="karmakand"></section>
+    <section class="page" id="page-jyotish" data-page="jyotish"></section>
+    <section class="page" id="page-gallery" data-page="gallery"></section>
+  </main>
+
+  <!-- Floating WhatsApp -->
+  <a class="wa-fab" id="waFab" target="_blank" rel="noopener" aria-label="WhatsApp"></a>
+
+  <!-- Bottom navigation -->
+  <nav class="bottom-nav" aria-label="Main">
+    <a href="#/home" data-nav="home"><span class="gi nav-gi" data-ic="house"></span><span class="nav-label" data-t="nav.home">Introduction</span></a>
+    <a href="#/karmakand" data-nav="karmakand"><span class="gi nav-gi" data-ic="flame"></span><span class="nav-label" data-t="nav.karmakand">Karmakand</span></a>
+    <a href="#/jyotish" data-nav="jyotish"><span class="gi nav-gi" data-ic="orbit"></span><span class="nav-label" data-t="nav.jyotish">Jyotish</span></a>
+    <a href="#/gallery" data-nav="gallery"><span class="gi nav-gi" data-ic="images"></span><span class="nav-label" data-t="nav.gallery">Gallery</span></a>
+  </nav>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lb-btn lb-close gi" type="button" data-ic="x" aria-label="Close"></button>
+    <button class="lb-btn lb-prev gi" type="button" data-ic="chevron-left" aria-label="Previous"></button>
+    <figure class="lb-figure">
+      <img id="lbImg" alt="" />
+      <figcaption id="lbCap"></figcaption>
+    </figure>
+    <button class="lb-btn lb-next gi" type="button" data-ic="chevron-right" aria-label="Next"></button>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <p style="padding:1rem;background:#fff3dc">Karmakand by Kandarp – Kandarp Pathak, Brahman Faliyu, Near Moti Khadki, Vasad. Mobile / WhatsApp: +91 99742 83252.</p>
+  </noscript>
+
+  <script src="js/icons.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/services.js"></script>
+  <script src="gallery/gallery-data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
