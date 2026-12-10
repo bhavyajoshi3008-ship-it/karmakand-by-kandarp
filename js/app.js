@@ -88,14 +88,22 @@
       "</footer>";
   }
   function svcCard(s) {
-    return '<article class="leaf svc' + (s.star ? " has-star" : "") + '" id="svc-' + s.id + '">' +
+    var hasD = !!detailOf(s.id);
+    var wa = '<a class="btn btn-wa btn-sm' + (hasD ? "" : " btn-block") + '" target="_blank" rel="noopener" href="' + esc(waLink(serviceMsg(s))) + '">' +
+      waIcon() + "<span>" + esc(hasD ? t("bookShort") : t("book")) + "</span></a>";
+    return '<article class="leaf svc' + (s.star ? " has-star" : "") + (hasD ? " clickable" : "") + '" id="svc-' + s.id + '"' + (hasD ? ' data-card="' + s.id + '"' : "") + ">" +
       (s.star ? '<span class="star-badge">' + ic("star") + esc(t("featured")) + "</span>" : "") +
       '<div class="svc-top"><span class="gi">' + ic(s.ic) + "</span>" +
       "<div><h3>" + esc(sTitle(s)) + '</h3><span class="tag">' + esc(catName(s.cat)) + "</span></div></div>" +
       "<p>" + esc(sDesc(s)) + "</p>" +
-      '<a class="btn btn-wa btn-sm btn-block" target="_blank" rel="noopener" href="' + esc(waLink(serviceMsg(s))) + '">' +
-      waIcon() + "<span>" + esc(t("book")) + "</span></a>" +
+      (hasD
+        ? '<div class="svc-actions"><button type="button" class="btn btn-ghost btn-sm" data-open="' + s.id + '">' + ic("book-open-text") + "<span>" + esc(t("knowMore")) + "</span></button>" + wa + "</div>"
+        : wa) +
       "</article>";
+  }
+  function detailOf(id) {
+    var d = window.KK_DETAILS && window.KK_DETAILS[id];
+    return d ? (d[state.lang] || d.en) : null;
   }
   function serviceOptions(filterFn) {
     var html = "";
@@ -484,6 +492,105 @@
     }, { passive: true });
   }
 
+  /* ---------- Service detail sheet ---------- */
+  var sheet = { el: null, id: null, pushed: false };
+  function openDetail(id) {
+    sheet.pushed = true;
+    location.hash = "#/" + (state.route || "karmakand") + "?d=" + encodeURIComponent(id);
+  }
+  function closeDetail() {
+    if (!sheet.id) return;
+    if (sheet.pushed) { sheet.pushed = false; history.back(); }
+    else {
+      history.replaceState(null, "", "#/" + state.route);
+      hideSheet();
+    }
+  }
+  function renderSheet() {
+    var s = findService(sheet.id), d = s && detailOf(s.id);
+    if (!s || !d) return false;
+    var sec = function (icon, title, text) {
+      return '<section class="dsec"><div class="dsec-h"><span class="gi gi-sm saffron">' + ic(icon) + "</span><h3>" + esc(title) + "</h3></div><p>" + esc(text) + "</p></section>";
+    };
+    $("#sheetBody").innerHTML =
+      '<div class="sheet-head"><span class="gi gi-lg">' + ic(s.ic) + "</span><div>" +
+        '<span class="tag">' + esc(catName(s.cat)) + '</span><h2 id="sheetTitle">' + esc(sTitle(s)) + "</h2></div></div>" +
+      '<p class="sheet-lead">' + esc(sDesc(s)) + "</p>" + orn() +
+      sec("circle-help", t("whatIs"), d.what) +
+      sec("target", t("whyDone"), d.why) +
+      sec("sparkles", t("importance"), d.imp) +
+      '<div class="sheet-actions">' +
+        '<a class="btn btn-wa" target="_blank" rel="noopener" href="' + esc(waLink(serviceMsg(s))) + '">' + waIcon() + "<span>" + esc(t("book")) + "</span></a>" +
+        '<button type="button" class="btn btn-ghost" id="sheetShare">' + ic("share-2") + "<span>" + esc(t("share")) + "</span></button>" +
+      "</div>";
+    $("#sheetShare").addEventListener("click", function () { shareService(s); });
+    $(".sheet-close", sheet.el).setAttribute("aria-label", t("close"));
+    return true;
+  }
+  function showSheet(id) {
+    sheet.el = sheet.el || $("#sheet");
+    var wasOpen = !!sheet.id;
+    sheet.id = id;
+    if (!renderSheet()) { sheet.id = null; return; }
+    sheet.el.hidden = false;
+    document.body.style.overflow = "hidden";
+    $(".sheet", sheet.el).scrollTop = 0;
+    if (!wasOpen) {
+      sheet.el.classList.remove("open"); void sheet.el.offsetWidth; sheet.el.classList.add("open");
+      setTimeout(function () { var c = $(".sheet-close", sheet.el); if (c) c.focus({ preventScroll: true }); }, 50);
+    }
+  }
+  function hideSheet() {
+    if (!sheet.el || !sheet.id) return;
+    var lastId = sheet.id;
+    sheet.id = null;
+    sheet.el.hidden = true;
+    sheet.el.classList.remove("open");
+    $(".sheet", sheet.el).style.transform = "";
+    document.body.style.overflow = "";
+    var card = document.getElementById("svc-" + lastId);
+    if (card) { var b = card.querySelector("[data-open]"); if (b) b.focus({ preventScroll: true }); }
+  }
+  function shareService(s) {
+    var url = location.href;
+    var data = { title: sTitle(s) + " – " + t("brand"), text: sTitle(s) + " – " + sDesc(s), url: url };
+    if (navigator.share) { navigator.share(data).catch(function () {}); return; }
+    var done = function () { toast(t("linkCopied")); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, function () { prompt("", url); });
+    else prompt("", url);
+  }
+  function initSheet() {
+    sheet.el = $("#sheet");
+    var panel = $(".sheet", sheet.el);
+    $(".sheet-close", sheet.el).addEventListener("click", closeDetail);
+    sheet.el.addEventListener("click", function (e) { if (e.target === sheet.el) closeDetail(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && sheet.id) closeDetail(); });
+    // open from cards (button or tap on the card body)
+    document.addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-open]");
+      if (btn) { e.preventDefault(); openDetail(btn.getAttribute("data-open")); return; }
+      if (e.target.closest("a, button, input, select, textarea")) return;
+      var card = e.target.closest(".svc.clickable");
+      if (card) openDetail(card.getAttribute("data-card"));
+    });
+    // swipe down to close (mobile)
+    var y0 = null, dy = 0;
+    panel.addEventListener("touchstart", function (e) {
+      y0 = panel.scrollTop <= 0 ? e.touches[0].clientY : null; dy = 0;
+    }, { passive: true });
+    panel.addEventListener("touchmove", function (e) {
+      if (y0 == null) return;
+      dy = e.touches[0].clientY - y0;
+      if (dy > 0 && window.innerWidth < 760) panel.style.transform = "translateY(" + dy + "px)";
+    }, { passive: true });
+    panel.addEventListener("touchend", function () {
+      if (y0 == null) return;
+      if (dy > 110 && window.innerWidth < 760) closeDetail();
+      else panel.style.transform = "";
+      y0 = null; dy = 0;
+    }, { passive: true });
+  }
+
   /* ================= Static text / language ================= */
   function applyStatic() {
     document.documentElement.lang = state.lang;
@@ -508,6 +615,7 @@
     renderJyotish();
     renderGallery();
     setTitle();
+    if (sheet.id) renderSheet();
   }
   function setLang(l) {
     if (LANGS.indexOf(l) < 0 || l === state.lang) return;
@@ -547,6 +655,8 @@
       if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
     setTitle();
+    if (r.params.d) showSheet(r.params.d);
+    else if (sheet.id) { sheet.pushed = false; hideSheet(); }
     if (r.params.s) {
       if (r.route === "karmakand" && (state.kkCat !== "all" || state.kkQuery)) {
         state.kkCat = "all"; state.kkQuery = "";
@@ -587,6 +697,7 @@
       b.addEventListener("click", function () { setLang(b.getAttribute("data-lang")); });
     });
     initLightbox();
+    initSheet();
     renderAll();
     window.addEventListener("hashchange", onRoute);
     window.addEventListener("scroll", checkStuck, { passive: true });
