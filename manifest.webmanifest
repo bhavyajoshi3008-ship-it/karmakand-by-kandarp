@@ -1,7 +1,7 @@
 {
-  "name": "Karmakand by Galla Maharaj",
-  "short_name": "Galla Maharaj",
-  "description": "Vedic Karmakand & Jyotish – Kandarp Pathak (Galla Maharaj), Vasad",
+  "name": "Karmakand by Kandarp",
+  "short_name": "Karmakand",
+  "description": "Vedic Karmakand & Jyotish – Kandarp Pathak, Vasad",
   "start_url": "./index.html#/home",
   "scope": "./",
   "display": "standalone",

@@ -3,29 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Karmakand by Galla Maharaj – Kandarp Pathak | Vedic Karmakand &amp; Jyotish – Vasad</title>
-  <meta name="description" content="Karmakand by Galla Maharaj – Kandarp Pathak, Vasad. Navchandi Yajna, Vastu Shanti, Janmakshar, Vastu Shastra guidance, sanskar, katha, shraddha and all religious rituals with shastrokt vidhi. Book on WhatsApp." />
+  <title>Karmakand by Kandarp – Kandarp Pathak | Vedic Karmakand &amp; Jyotish – Vasad</title>
+  <meta name="description" content="Karmakand by Kandarp – Kandarp Pathak, Vasad. Navchandi Yajna, Vastu Shanti, Janmakshar, Vastu Shastra guidance, sanskar, katha, shraddha and all religious rituals with shastrokt vidhi. Book on WhatsApp." />
   <meta name="theme-color" content="#E2711D" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Karmakand by Galla Maharaj – Kandarp Pathak | Vedic Karmakand &amp; Jyotish" />
-  <meta property="og:description" content="Navchandi, Vastu Shanti, Janmakshar, Vastu guidance and all religious rituals – Kandarp Pathak (Galla Maharaj), Vasad." />
-  <meta property="og:image" content="images/galla-maharaj.jpg?v=3" />
-  <meta property="og:image:alt" content="Kandarp Pathak (Galla Maharaj) – Vedic Karmakand &amp; Jyotish, Vasad" />
+  <meta property="og:title" content="Karmakand by Kandarp – Kandarp Pathak | Vedic Karmakand &amp; Jyotish" />
+  <meta property="og:description" content="Navchandi, Vastu Shanti, Janmakshar, Vastu guidance and all religious rituals – Kandarp Pathak, Vasad." />
+  <meta property="og:image" content="images/kandarp-pathak.jpg?v=4" />
+  <meta property="og:image:alt" content="Kandarp Pathak – Vedic Karmakand &amp; Jyotish, Vasad" />
   <meta property="og:image:width" content="864" />
   <meta property="og:image:height" content="1152" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Karmakand by Galla Maharaj – Kandarp Pathak | Vedic Karmakand &amp; Jyotish" />
-  <meta name="twitter:description" content="Navchandi, Vastu Shanti, Janmakshar, Vastu guidance and all religious rituals – Kandarp Pathak (Galla Maharaj), Vasad." />
-  <meta name="twitter:image" content="images/galla-maharaj.jpg?v=3" />
+  <meta name="twitter:title" content="Karmakand by Kandarp – Kandarp Pathak | Vedic Karmakand &amp; Jyotish" />
+  <meta name="twitter:description" content="Navchandi, Vastu Shanti, Janmakshar, Vastu guidance and all religious rituals – Kandarp Pathak, Vasad." />
+  <meta name="twitter:image" content="images/kandarp-pathak.jpg?v=4" />
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
   <link rel="apple-touch-icon" href="icon.svg" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="preload" as="image" href="images/galla-maharaj.jpg?v=3" fetchpriority="high" />
+  <link rel="preload" as="image" href="images/kandarp-pathak.jpg?v=4" fetchpriority="high" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+Devanagari:wght@400;600;700&family=Noto+Serif+Gujarati:wght@400;600;700&family=Tiro+Devanagari+Hindi&family=Tiro+Devanagari+Sanskrit&display=swap" />
-  <link rel="stylesheet" href="css/style.css?v=3" />
+  <link rel="stylesheet" href="css/style.css?v=4" />
 </head>
 <body>
   <!-- Manuscript background layers -->
@@ -41,15 +41,17 @@
     <a href="#/home" class="brand" aria-label="Home">
       <span class="brand-om gi gi-sm">ॐ</span>
       <span class="brand-text">
-        <strong data-t="brand">Karmakand by Galla Maharaj</strong>
+        <strong data-t="brand">Karmakand by Kandarp</strong>
         <small data-t="name">Kandarp Pathak</small>
       </span>
     </a>
     <div class="lang-switch" role="group" aria-label="Language">
+      <span class="seg-pill" aria-hidden="true"></span>
       <button type="button" data-lang="en" lang="en">EN</button>
       <button type="button" data-lang="hi" lang="hi">हिं</button>
       <button type="button" data-lang="gu" lang="gu">ગુ</button>
     </div>
+    <div class="scroll-bar" id="scrollBar" aria-hidden="true"></div>
   </header>
 
   <main id="app">
@@ -67,6 +69,7 @@
 
   <!-- Bottom navigation -->
   <nav class="bottom-nav" aria-label="Main">
+    <span class="nav-pill" aria-hidden="true"></span>
     <a href="#/home" data-nav="home"><span class="gi nav-gi" data-ic="house"></span><span class="nav-label" data-t="nav.home">Introduction</span></a>
     <a href="#/karmakand" data-nav="karmakand"><span class="gi nav-gi" data-ic="flame"></span><span class="nav-label" data-t="nav.karmakand">Karmakand</span></a>
     <a href="#/jyotish" data-nav="jyotish"><span class="gi nav-gi" data-ic="orbit"></span><span class="nav-label" data-t="nav.jyotish">Jyotish</span></a>
@@ -96,18 +99,18 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <noscript>
-    <p style="padding:1rem;background:#fff3dc">Karmakand by Galla Maharaj – Kandarp Pathak, Brahman Faliyu, Near Moti Khadki, Vasad. Mobile / WhatsApp: +91 99742 83252.</p>
+    <p style="padding:1rem;background:#fff3dc">Karmakand by Kandarp – Kandarp Pathak, Brahman Faliyu, Near Moti Khadki, Vasad. Mobile / WhatsApp: +91 99742 83252.</p>
   </noscript>
 
-  <script src="js/icons.js?v=3"></script>
-  <script src="js/i18n.js?v=3"></script>
-  <script src="js/services.js?v=3"></script>
-  <script src="js/details/yagna.js?v=3"></script>
-  <script src="js/details/shanti.js?v=3"></script>
-  <script src="js/details/sanskara.js?v=3"></script>
-  <script src="js/details/path.js?v=3"></script>
-  <script src="js/details/shraddha.js?v=3"></script>
-  <script src="gallery/gallery-data.js?v=3"></script>
-  <script src="js/app.js?v=3"></script>
+  <script src="js/icons.js?v=4"></script>
+  <script src="js/i18n.js?v=4"></script>
+  <script src="js/services.js?v=4"></script>
+  <script src="js/details/yagna.js?v=4"></script>
+  <script src="js/details/shanti.js?v=4"></script>
+  <script src="js/details/sanskara.js?v=4"></script>
+  <script src="js/details/path.js?v=4"></script>
+  <script src="js/details/shraddha.js?v=4"></script>
+  <script src="gallery/gallery-data.js?v=4"></script>
+  <script src="js/app.js?v=4"></script>
 </body>
 </html>

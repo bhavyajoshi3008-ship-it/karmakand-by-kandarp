@@ -1,6 +1,6 @@
-# Karmakand by Galla Maharaj — Website
+# Karmakand by Kandarp — Website
 
-A 4-page, mobile-first website for **Kandarp Pathak (Galla Maharaj), Vasad** in English, Hindi and Gujarati, with a saffron manuscript theme.
+A 4-page, mobile-first website for **Kandarp Pathak, Vasad** in English, Hindi and Gujarati, with a saffron manuscript theme.
 
 | Page | What it shows |
 |------|---------------|
