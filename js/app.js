@@ -10,6 +10,7 @@
   var SERVICES = window.KK_SERVICES;
   var CATS = window.KK_CATEGORIES;
   var ICONS = window.KK_ICONS || {};
+  var ZODIAC = window.KK_ZODIAC || [];
   var GALLERY = (window.KK_GALLERY || []).slice();
   var LANGS = ["en", "hi", "gu"];
   var ROUTES = ["home", "karmakand", "jyotish", "gallery"];
@@ -54,7 +55,7 @@
     });
   }
   function ic(name) {
-    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[name] || EXTRA_ICONS[name] || ICONS.sparkles || "") + "</svg>";
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[name] || EXTRA_ICONS[name] || ICONS.lotus || "") + "</svg>";
   }
   function waIcon() {
     return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + window.KK_WA_PATH + '"/></svg>';
@@ -87,7 +88,17 @@
   function serviceMsg(s) {
     return t("waHello") + "\n" + t("waAbout") + " *" + sTitle(s) + "*";
   }
-  function orn() { return '<div class="orn" aria-hidden="true">❁</div>'; }
+  function orn() {
+    return '<div class="orn" aria-hidden="true"><svg class="orn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' +
+      '<path d="M12 3.5C10.4 6.5 10 9.5 12 13.5C14 9.5 13.6 6.5 12 3.5Z"/>' +
+      '<path d="M12 13.5C8.5 13 6.2 10.5 5.8 6.8C8.6 7.4 10.6 9.6 12 13.5Z"/>' +
+      '<path d="M12 13.5C15.5 13 17.8 10.5 18.2 6.8C15.4 7.4 13.4 9.6 12 13.5Z"/>' +
+      '<path d="M11.4 14.8C7.6 15.2 4.6 13.8 3.6 11C6.2 11 8.4 12.2 10.2 14.2"/>' +
+      '<path d="M12.6 14.8C16.4 15.2 19.4 13.8 20.4 11C17.8 11 15.6 12.2 13.8 14.2"/>' +
+      '<path d="M7.5 18.5h9"/>' +
+      '<circle cx="12" cy="18.5" r="1.2" fill="currentColor" stroke="none"/>' +
+      "</svg></div>";
+  }
   function footer() {
     return '<footer class="foot">' + orn() +
       '<div class="bless">' + esc(t("footerBless")) + "</div>" +
@@ -153,7 +164,9 @@
   }
 
   /* ---------------- zodiac wheel ---------------- */
-  var GLYPHS = ["♈", "♉", "♊", "♋", "♌", "♍", "♎", "♏", "♐", "♑", "♒", "♓"];
+  function zodiacSvg(i) {
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ZODIAC[i] || "") + "</svg>";
+  }
   function wheelSvg() {
     var names = t("rashi");
     var g = "";
@@ -162,8 +175,8 @@
       g += '<line x1="200" y1="78" x2="200" y2="10" stroke="#7a1e0b" stroke-width="1.2" transform="rotate(' + ang + ' 200 200)"/>';
       var mid = ang + 15;
       g += '<g transform="rotate(' + mid + ' 200 200)">' +
-        '<text x="200" y="40" text-anchor="middle" font-size="22" fill="#8e2306" font-family="Segoe UI Symbol, Noto Sans Symbols 2, DejaVu Sans, sans-serif">' + GLYPHS[i] + "\uFE0E</text>" +
-        '<text x="200" y="66" text-anchor="middle" font-size="12.5" font-weight="700" fill="#4e1203">' + esc(names[i]) + "</text></g>";
+        '<g transform="translate(188 21)" fill="none" stroke="#8e2306" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + (ZODIAC[i] || "") + "</g>" +
+        '<text x="200" y="65" text-anchor="middle" font-size="12.5" font-weight="700" fill="#4e1203">' + esc(names[i]) + "</text></g>";
     }
     var dots = "";
     for (var k = 0; k < 27; k++) {
@@ -249,6 +262,9 @@
   /* ================= PAGES ================= */
   function renderHome() {
     var el = $("#page-home");
+    var edu = t("edu").map(function (q, i) {
+      return '<div class="leaf edu-card reveal" style="--i:' + (i % 6) + '"><span class="gi saffron">' + ic(q[0]) + '</span><div class="edu-text"><h3>' + esc(q[1]) + "</h3><p>" + esc(q[2]) + "</p></div></div>";
+    }).join("");
     var why = t("why").map(function (w, i) {
       return '<div class="leaf reveal" style="--i:' + (i % 6) + '"><span class="gi">' + ic(w[0]) + "</span><h3>" + esc(w[1]) + "</h3><p>" + esc(w[2]) + "</p></div>";
     }).join("");
@@ -268,11 +284,11 @@
       '<div class="hero">' +
         '<div class="hero-top">' +
           '<div class="mangal">' + esc(t("mangal")) + "</div>" +
-          '<div class="hero-kicker">' + ic("sparkles").replace("<svg", '<svg width="16" height="16"') + esc(t("heroKicker")) + "</div>" +
+          '<div class="hero-kicker">' + ic("lotus").replace("<svg", '<svg width="16" height="16"') + esc(t("heroKicker")) + "</div>" +
         "</div>" +
         '<div class="hero-portrait-wrap">' +
           '<button type="button" class="hero-portrait" id="heroPortraitBtn" aria-label="' + esc(portraitLabel) + '">' +
-            '<img src="images/galla-maharaj.jpg?v=2" alt="' + esc(portraitLabel) + '" width="864" height="1152" fetchpriority="high" decoding="async" />' +
+            '<img src="images/galla-maharaj.jpg?v=3" alt="' + esc(portraitLabel) + '" width="864" height="1152" fetchpriority="high" decoding="async" />' +
           "</button>" +
         "</div>" +
         '<div class="hero-main">' +
@@ -295,6 +311,11 @@
           '<div class="about-head"><span class="gi gi-lg">ॐ</span><h2>' + esc(t("aboutTitle")) + "</h2></div>" +
           "<p>" + esc(t("aboutP1")) + "</p><p>" + esc(t("aboutP2")) + "</p>" +
         "</div>" +
+      "</section>" +
+
+      '<section class="sec reveal edu-sec">' +
+        '<h2 class="sec-title">' + esc(t("eduTitle")) + "</h2>" + orn() +
+        '<p class="sec-sub">' + esc(t("eduSub")) + '</p><div class="edu-grid">' + edu + "</div>" +
       "</section>" +
 
       '<section class="sec"><h2 class="sec-title reveal">' + esc(t("whyTitle")) + "</h2>" + orn() + '<div class="why" style="margin-top:14px">' + why + "</div></section>" +
@@ -334,7 +355,7 @@
     var portraitBtn = $("#heroPortraitBtn", el);
     if (portraitBtn) {
       portraitBtn.addEventListener("click", function () {
-        state.lbList = [{ src: "images/galla-maharaj.jpg?v=2", caption: t("name") + " · " + t("brand") }];
+        state.lbList = [{ src: "images/galla-maharaj.jpg?v=3", caption: t("name") + " · " + t("brand") }];
         openLb(0);
       });
     }
@@ -372,7 +393,7 @@
   function renderKarmakand() {
     var el = $("#page-karmakand");
     var all = kkList();
-    var chips = '<button type="button" class="chip" data-cat="all">' + ic("sparkles") + esc(t("all")) + ' <span class="n">' + all.length + "</span></button>" +
+    var chips = '<button type="button" class="chip" data-cat="all">' + ic("lotus") + esc(t("all")) + ' <span class="n">' + all.length + "</span></button>" +
       KK_CATS.map(function (c) {
         var n = all.filter(function (s) { return s.cat === c; }).length;
         return '<button type="button" class="chip" data-cat="' + c + '">' + ic(CATS[c].ic) + esc(catName(c)) + ' <span class="n">' + n + "</span></button>";
@@ -443,7 +464,7 @@
     var list = SERVICES.filter(function (s) { return s.cat === "jyotish"; });
     var names = t("rashi"), west = t("rashiEn"), letters = t("letters");
     var rashis = names.map(function (n, i) {
-      return '<div class="rashi reveal" style="--i:' + (i % 6) + '"><span class="glyph" aria-hidden="true">' + GLYPHS[i] + "\uFE0E</span><b>" + esc(n) + "</b>" +
+      return '<div class="rashi reveal" style="--i:' + (i % 6) + '"><span class="glyph" aria-hidden="true">' + zodiacSvg(i) + "</span><b>" + esc(n) + "</b>" +
         (state.lang !== "en" || n !== west[i] ? "<small>" + esc(west[i]) + "</small>" : "") +
         '<span class="letters">' + esc(letters[i]) + "</span></div>";
     }).join("");
@@ -638,7 +659,7 @@
       '<p class="sheet-lead">' + esc(sDesc(s)) + "</p>" + orn() +
       sec("circle-help", t("whatIs"), d.what) +
       sec("target", t("whyDone"), d.why) +
-      sec("sparkles", t("importance"), d.imp) +
+      sec("diya", t("importance"), d.imp) +
       '<div class="sheet-actions">' +
         '<a class="btn btn-wa" target="_blank" rel="noopener" href="' + esc(waLink(serviceMsg(s))) + '">' + waIcon() + "<span>" + esc(t("book")) + "</span></a>" +
         '<button type="button" class="btn btn-ghost" id="sheetShare">' + ic("share-2") + "<span>" + esc(t("share")) + "</span></button>" +

@@ -28,6 +28,15 @@ window.KK_I18N = {
     aboutP1: "Kandarp Pathak — lovingly known as Galla Maharaj — is a Karmakandi Brahmin from Brahman Faliyu, Vasad, devoted to keeping alive the Vedic traditions of Sanatan Dharma. Every yajna, shanti, sanskar, katha and shraddha is performed strictly as prescribed in the scriptures — with pure Sanskrit mantra uchcharan, proper sankalp and the complete vidhi — so that each family receives the full spiritual fruit of the ritual.",
     aboutP2: "Along with Karmakand he offers Jyotish seva — Janmakshar (birth horoscope), Kundali Milan, Shubh Muhurat and Vastu Shastra guidance — helping families take life's important decisions in harmony with the planets.",
 
+    eduTitle: "Academic Qualifications",
+    eduSub: "Traditional shastric degrees earned through formal Vedic scholarship.",
+    edu: [
+      ["award", "Gold Medalist in Karmakanda", "Highest academic distinction in Vedic Karmakanda and priesthood sciences."],
+      ["graduation-cap", "Karmakand Bhushan", "Scriptural authority in Vedic rituals, Mahayagnas, Shraut-Smart anushthan, and Sanskars."],
+      ["orbit", "Jyotishacharya", "Advanced mastery in Parashari Vedic Astrology, Janmakshar, Kundali Milan, Muhurat, and Vastu Shastra."],
+      ["book-open-text", "Vyakaranacharya", "Paninian Sanskrit grammar scholar ensuring pure Vedic swara and authentic mantra pronunciation."]
+    ],
+
     whyTitle: "Why families trust us",
     why: [
       ["scroll-text", "Shastrokt Vidhi", "Every ritual exactly as described in the Vedas, Puranas and Grihya Sutras."],
@@ -127,6 +136,15 @@ window.KK_I18N = {
     aboutP1: "कंदर्प पाठक — जिन्हें सभी प्रेम से गल्ला महाराज के नाम से जानते हैं — ब्राह्मण फलिया, वासद के कर्मकांडी ब्राह्मण हैं, जो सनातन धर्म की वैदिक परंपराओं को जीवित रखने के लिए समर्पित हैं। प्रत्येक यज्ञ, शांति, संस्कार, कथा और श्राद्ध शास्त्रों में बताए अनुसार — शुद्ध संस्कृत मंत्रोच्चार, उचित संकल्प और संपूर्ण विधि के साथ — संपन्न किया जाता है, ताकि हर परिवार को विधि का पूर्ण आध्यात्मिक फल प्राप्त हो।",
     aboutP2: "कर्मकांड के साथ वे ज्योतिष सेवा भी प्रदान करते हैं — जन्माक्षर (जन्म कुंडली), कुंडली मिलान, शुभ मुहूर्त और वास्तुशास्त्र मार्गदर्शन — जिससे परिवार जीवन के महत्वपूर्ण निर्णय ग्रहों के अनुकूल ले सकें।",
 
+    eduTitle: "शैक्षणिक योग्यता एवं उपाधियाँ",
+    eduSub: "पारंपरिक वैदिक शास्त्र अध्ययन द्वारा अर्जित प्रामाणिक उपाधियाँ।",
+    edu: [
+      ["award", "सुवर्ण पदक — कर्मकांड", "वैदिक कर्मकांड और पौरोहित्य विद्या में सर्वोच्च शैक्षणिक सम्मान।"],
+      ["graduation-cap", "कर्मकांड भूषण", "वैदिक विधियों, महायज्ञ, श्रौत-स्मार्त अनुष्ठान और संस्कारों में शास्त्रोक्त अधिकार।"],
+      ["orbit", "ज्योतिषाचार्य", "पाराशरी वैदिक ज्योतिष, जन्माक्षर, कुंडली मिलान, मुहूर्त और वास्तुशास्त्र में गहन निपुणता।"],
+      ["book-open-text", "व्याकरणाचार्य", "पाणिनीय संस्कृत व्याकरण के विद्वान, जो शुद्ध वैदिक स्वर और प्रामाणिक मंत्रोच्चार सुनिश्चित करते हैं।"]
+    ],
+
     whyTitle: "परिवार हम पर विश्वास क्यों करते हैं",
     why: [
       ["scroll-text", "शास्त्रोक्त विधि", "हर विधि वेद, पुराण और गृह्यसूत्रों में बताए अनुसार।"],
@@ -225,6 +243,15 @@ window.KK_I18N = {
     aboutTitle: "કંદર્પ પાઠક (ગલ્લા મહારાજ) વિશે",
     aboutP1: "કંદર્પ પાઠક — જેમને સૌ પ્રેમથી ગલ્લા મહારાજ તરીકે ઓળખે છે — બ્રાહ્મણ ફળિયું, વાસદના કર્મકાંડી બ્રાહ્મણ છે, જેઓ સનાતન ધર્મની વૈદિક પરંપરાઓને જીવંત રાખવા સમર્પિત છે. દરેક યજ્ઞ, શાંતિ, સંસ્કાર, કથા અને શ્રાદ્ધ શાસ્ત્રોમાં બતાવ્યા મુજબ — શુદ્ધ સંસ્કૃત મંત્રોચ્ચાર, યોગ્ય સંકલ્પ અને સંપૂર્ણ વિધિ સાથે — કરવામાં આવે છે, જેથી દરેક પરિવારને વિધિનું પૂર્ણ આધ્યાત્મિક ફળ મળે.",
     aboutP2: "કર્મકાંડની સાથે તેઓ જ્યોતિષ સેવા પણ આપે છે — જન્માક્ષર, કુંડળી મેળાપક, શુભ મુહૂર્ત અને વાસ્તુશાસ્ત્ર માર્ગદર્શન — જેથી પરિવારો જીવનના મહત્વના નિર્ણયો ગ્રહોને અનુકૂળ રીતે લઈ શકે.",
+
+    eduTitle: "શૈક્ષણિક લાયકાત અને ઉપાધિઓ",
+    eduSub: "પરંપરાગત વૈદિક શાસ્ત્ર અધ્યયન દ્વારા પ્રાપ્ત કરેલી પ્રામાણિક ઉપાધિઓ.",
+    edu: [
+      ["award", "સુવર્ણ ચંદ્રક — કર્મકાંડ", "વૈદિક કર્મકાંડ અને પૌરોહિત્ય વિદ્યામાં સર્વોચ્ચ શૈક્ષણિક સન્માન."],
+      ["graduation-cap", "કર્મકાંડ ભૂષણ", "વૈદિક વિધિઓ, મહાયજ્ઞ, શ્રૌત-સ્માર્ત અનુષ્ઠાન અને સંસ્કારોમાં શાસ્ત્રોક્ત અધિકાર."],
+      ["orbit", "જ્યોતિષાચાર્ય", "પારાશરી વૈદિક જ્યોતિષ, જન્માક્ષર, કુંડળી મેળાપક, મુહૂર્ત અને વાસ્તુશાસ્ત્રમાં ઊંડી નિપુણતા."],
+      ["book-open-text", "વ્યાકરણાચાર્ય", "પાણિનીય સંસ્કૃત વ્યાકરણના વિદ્વાન, જે શુદ્ધ વૈદિક સ્વર અને પ્રામાણિક મંત્રોચ્ચાર સુનિશ્ચિત કરે છે."]
+    ],
 
     whyTitle: "પરિવારો અમારા પર વિશ્વાસ કેમ કરે છે",
     why: [

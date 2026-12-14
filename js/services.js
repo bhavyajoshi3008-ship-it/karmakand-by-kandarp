@@ -13,7 +13,7 @@ window.KK_CATEGORIES = {
 
 window.KK_SERVICES = [
   /* ---------------- 1. YAJNA ---------------- */
-  { id: "ganesh-yag", cat: "yagna", ic: "sparkles",
+  { id: "ganesh-yag", cat: "yagna", ic: "diya",
     en: ["Ganesh Yag", "Atharvashirsha-infused sacred yajna invoking Lord Ganesha for removal of obstacles and success in every auspicious undertaking."],
     hi: ["गणेश याग", "निर्विघ्न कार्यसिद्धि, ऋद्धि-सिद्धि प्राप्ति और सर्व विघ्न निवारण हेतु अथर्वशीर्ष संपुटित शास्त्रोक्त गणेश याग।"],
     gu: ["ગણેશ યાગ", "નિર્વિઘ્ન કાર્યસિદ્ધિ, રિદ્ધિ-સિદ્ધિ પ્રાપ્તિ અને સર્વ વિઘ્નહરણ માટે અથર્વશીર્ષ સંપુટિત શાસ્ત્રોક્ત ગણેશ યાગ."] },
@@ -105,7 +105,7 @@ window.KK_SERVICES = [
     gu: ["નાડીદોષ શાંતિ", "કુંડળી મેળાપકમાં એક જ નાડી (આદિ, મધ્ય, અંત્ય) આવતી હોય ત્યારે વિવાહ સુખ અને સંતાન પ્રાપ્તિ માટે શાસ્ત્રોક્ત શાંતિ."] },
 
   /* ---------------- 3. SANSKAR ---------------- */
-  { id: "garbhadhan-sanskar", cat: "sanskara", ic: "sparkle",
+  { id: "garbhadhan-sanskar", cat: "sanskara", ic: "lotus",
     en: ["Garbhadhan (Garbha Sanskar)", "The first of the 16 Vedic sanskars — sankalp, mantras and vidhi for the blessing of a noble, healthy child."],
     hi: ["गर्भाधान (गर्भ संस्कार)", "उत्तम, तेजस्वी और धर्मात्मा संतान प्राप्ति हेतु संकल्प, मंत्रोच्चार और वैदिक गर्भ संस्कार विधान।"],
     gu: ["ગર્ભાધાન (ગર્ભ સંસ્કાર)", "ઉત્તમ, તેજસ્વી અને ધર્માત્મા સંતાન પ્રાપ્તિ અર્થે ઋતુકાલીન સંકલ્પ, મંત્રોચ્ચાર અને વૈદિક ગર્ભ સંસ્કાર વિધાન."] },
@@ -139,7 +139,7 @@ window.KK_SERVICES = [
     en: ["Chandi Path (Durga Saptashati)", "Recitation of all 700 verses of Durga Saptashati with Kavach, Argala and Kilak in pure Sanskrit pronunciation."],
     hi: ["चंडी पाठ (श्री दुर्गा सप्तशती)", "शुद्ध संस्कृत उच्चारण के साथ कवच, अर्गला, कीलक सहित 700 मंत्रों का प्रभावशाली सप्तशती पाठ।"],
     gu: ["ચંડી પાઠ (શ્રી દુર્ગા સપ્તશતી)", "શુદ્ધ સંસ્કૃત ઉચ્ચારણ સાથે કવચ, અર્ગલા, કીલક સહિત ૭૦૦ મંત્રોનો પ્રભાવશાળી સપ્તશતી પાઠ."] },
-  { id: "satyanarayan-katha", cat: "path", ic: "sparkles",
+  { id: "satyanarayan-katha", cat: "path", ic: "kalash",
     en: ["Satyanarayan Katha", "Traditional katha of Lord Satyanarayan for griha pravesh, weddings, birthdays and family peace and prosperity."],
     hi: ["श्री सत्यनारायण व्रत कथा", "गृह प्रवेश, विवाह, जन्मदिन या सुख-शांति हेतु श्री सत्यनारायण भगवान की पावन कथा।"],
     gu: ["શ્રી સત્યનારાયણ વ્રત કથા", "નવા મકાન પ્રવેશ, લગ્ન, જન્મદિવસ કે સુખ-શાંતિ માટે શ્રી સત્યનારાયણ ભગવાનની પાવન કથા."] },

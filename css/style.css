@@ -288,6 +288,7 @@ html.js-anim .reveal.in {
 .orn { display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--maroon); font-size: 15px; margin: 6px 0; }
 .orn::before, .orn::after { content: ""; height: 1.5px; width: min(80px, 22vw); background: linear-gradient(90deg, transparent, rgba(122, 30, 11, 0.65)); }
 .orn::after { transform: scaleX(-1); }
+.orn-svg { width: 18px; height: 18px; flex: none; color: var(--maroon); opacity: 0.9; display: block; }
 
 .sec { margin-top: 34px; }
 .two-col > .sec:first-child { margin-top: 0; }
@@ -458,6 +459,26 @@ html[lang="gu"] .stat b { font-family: "Noto Serif Gujarati", serif; }
 .about-head .gi { font-family: "Tiro Devanagari Sanskrit", serif; font-size: 34px; color: var(--maroon-2); }
 .about-head h2 { font-size: 1.3rem; }
 .about p { font-size: 1rem; }
+
+/* Education Qualifications */
+.edu-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.edu-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 16px;
+  border-left: 3.5px solid #c95814;
+}
+.edu-card::before {
+  inset: 5px 5px 5px 4px;
+  border-color: rgba(180, 82, 16, 0.24);
+}
+.edu-card .gi { margin-top: 2px; }
+.edu-text { min-width: 0; flex: 1; }
+.edu-text h3 { font-size: 1.02rem; line-height: 1.35; margin: 0 0 4px; color: var(--maroon-dk); }
+.edu-text p { font-size: 0.88rem; margin: 0; line-height: 1.55; color: var(--ink-soft); }
+html[lang="hi"] .edu-text h3, html[lang="gu"] .edu-text h3 { line-height: 1.44; }
+html[lang="hi"] .edu-text p, html[lang="gu"] .edu-text p { line-height: 1.68; }
 
 .why { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .why .leaf { padding: 16px 14px; }
@@ -727,6 +748,16 @@ html[lang="hi"] .dsec p, html[lang="gu"] .dsec p { line-height: 1.85; }
   box-shadow: inset 0 -4px 8px rgba(214, 91, 15, 0.2);
   transition: transform 0.28s var(--ease-spring);
 }
+.rashi .glyph svg {
+  width: 24px;
+  height: 24px;
+  stroke: var(--maroon-2);
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.7));
+}
 .rashi b { font-size: 0.98rem; color: var(--maroon-dk); }
 .rashi small { font-size: 0.7rem; color: var(--ink-soft); line-height: 1.1; }
 .rashi .letters { margin-top: 4px; font-size: 0.86rem; font-weight: 700; color: var(--maroon-2); }
@@ -928,9 +959,11 @@ html[lang="hi"] .nav-label, html[lang="gu"] .nav-label {
   .hero-cta .row .btn { padding: 0 8px; font-size: 0.86rem; gap: 5px; }
   .why, .tiles { gap: 9px; }
   .why .leaf, .tile { padding: 14px 11px; }
+  .edu-card { gap: 11px; padding: 14px 12px; }
   .rashi-grid { gap: 7px; }
   .rashi { padding: 11px 4px 10px; }
   .rashi .glyph { width: 40px; height: 40px; font-size: 1.35rem; }
+  .rashi .glyph svg { width: 20px; height: 20px; }
   .svc-actions .btn { font-size: 0.84rem; padding: 0 8px; gap: 5px; }
   .wa-fab { width: 52px; height: 52px; right: 12px; }
   .wa-fab svg { width: 26px; height: 26px; }
@@ -961,6 +994,7 @@ html[lang="hi"] .nav-label, html[lang="gu"] .nav-label {
   .hero-cta > .btn, .hero-cta .row .btn { min-height: 50px; }
   .hero-cta .row { gap: 10px; }
 
+  .edu-grid { grid-template-columns: 1fr 1fr; gap: 14px; }
   .form .grid2 { grid-template-columns: 1fr 1fr; }
   .svc-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
   .gal-grid { grid-template-columns: repeat(3, 1fr); gap: 12px; }
@@ -1021,6 +1055,8 @@ html[lang="hi"] .nav-label, html[lang="gu"] .nav-label {
   .stats { max-width: 780px; margin: 22px auto 0; gap: 14px; }
   .stat { padding: 16px 12px; }
 
+  .edu-grid { gap: 16px; }
+  .edu-card { padding: 18px 18px; }
   .why { grid-template-columns: repeat(4, 1fr); gap: 14px; }
   .tiles { grid-template-columns: repeat(4, 1fr); gap: 14px; }
   .about { grid-template-columns: 1.4fr 1fr; align-items: start; }
@@ -1089,6 +1125,7 @@ html[lang="hi"] .nav-label, html[lang="gu"] .nav-label {
   .tile:hover .gi,
   .svc:hover .gi,
   .why .leaf:hover .gi,
+  .edu-card:hover .gi,
   button.gi:not(.lb-btn):hover {
     transform: translateY(-2px) scale(1.04);
     box-shadow:
@@ -1099,6 +1136,7 @@ html[lang="hi"] .nav-label, html[lang="gu"] .nav-label {
   .tile:hover .gi::after,
   .svc:hover .gi::after,
   .why .leaf:hover .gi::after,
+  .edu-card:hover .gi::after,
   button.gi:not(.lb-btn):hover::after {
     transform: translateX(130%);
     opacity: 1;
@@ -1120,6 +1158,7 @@ html[lang="hi"] .nav-label, html[lang="gu"] .nav-label {
   .tile:hover,
   .svc:hover,
   .why .leaf:hover,
+  .edu-card:hover,
   .stat:hover {
     transform: translateY(-3px);
     border-color: rgba(142, 35, 6, 0.42);
@@ -1127,9 +1166,11 @@ html[lang="hi"] .nav-label, html[lang="gu"] .nav-label {
   }
   .tile:hover::before,
   .svc:hover::before,
-  .why .leaf:hover::before {
+  .why .leaf:hover::before,
+  .edu-card:hover::before {
     border-color: rgba(194, 65, 12, 0.34);
   }
+  .edu-card:hover { border-left-color: #b4420c; }
   .tile:hover .go svg { transform: translateX(3px); }
 
   .btn:hover { transform: translateY(-2px); filter: brightness(1.05); }
