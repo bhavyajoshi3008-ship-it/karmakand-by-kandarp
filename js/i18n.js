@@ -13,7 +13,7 @@ window.KK_I18N = {
     langName: "English",
     brand: "Karmakand by Kandarp",
     brandShort: "Karmakand",
-    name: "Kandarp Pathak",
+    name: "Kandarp Pathak (Galla Maharaj)",
     mangal: "॥ Shri Ganeshaya Namah ॥",
     nav: { home: "Introduction", karmakand: "Karmakand", jyotish: "Jyotish", gallery: "Gallery" },
     pageTitle: { home: "Introduction", karmakand: "Karmakand Services", jyotish: "Jyotish Seva", gallery: "Gallery" },
@@ -24,8 +24,8 @@ window.KK_I18N = {
     ctaCall: "Call Now",
     ctaServices: "View all services",
 
-    aboutTitle: "About Kandarp Pathak",
-    aboutP1: "Kandarp Pathak is a Karmakandi Brahmin from Brahman Faliyu, Vasad, devoted to keeping alive the Vedic traditions of Sanatan Dharma. Every yajna, shanti, sanskar, katha and shraddha is performed strictly as prescribed in the scriptures — with pure Sanskrit mantra uchcharan, proper sankalp and the complete vidhi — so that each family receives the full spiritual fruit of the ritual.",
+    aboutTitle: "About Kandarp Pathak (Galla Maharaj)",
+    aboutP1: "Kandarp Pathak — lovingly known as Galla Maharaj — is a Karmakandi Brahmin from Brahman Faliyu, Vasad, devoted to keeping alive the Vedic traditions of Sanatan Dharma. Every yajna, shanti, sanskar, katha and shraddha is performed strictly as prescribed in the scriptures — with pure Sanskrit mantra uchcharan, proper sankalp and the complete vidhi — so that each family receives the full spiritual fruit of the ritual.",
     aboutP2: "Along with Karmakand he offers Jyotish seva — Janmakshar (birth horoscope), Kundali Milan, Shubh Muhurat and Vastu Shastra guidance — helping families take life's important decisions in harmony with the planets.",
 
     whyTitle: "Why families trust us",
@@ -112,7 +112,7 @@ window.KK_I18N = {
     langName: "हिंदी",
     brand: "कर्मकांड बाय कंदर्प",
     brandShort: "कर्मकांड",
-    name: "कंदर्प पाठक",
+    name: "कंदर्प पाठक (गल्ला महाराज)",
     mangal: "॥ श्री गणेशाय नमः ॥",
     nav: { home: "परिचय", karmakand: "कर्मकांड", jyotish: "ज्योतिष", gallery: "गैलरी" },
     pageTitle: { home: "परिचय", karmakand: "कर्मकांड सेवाएँ", jyotish: "ज्योतिष सेवा", gallery: "गैलरी" },
@@ -123,8 +123,8 @@ window.KK_I18N = {
     ctaCall: "कॉल करें",
     ctaServices: "सभी सेवाएँ देखें",
 
-    aboutTitle: "कंदर्प पाठक के बारे में",
-    aboutP1: "कंदर्प पाठक ब्राह्मण फलिया, वासद के कर्मकांडी ब्राह्मण हैं, जो सनातन धर्म की वैदिक परंपराओं को जीवित रखने के लिए समर्पित हैं। प्रत्येक यज्ञ, शांति, संस्कार, कथा और श्राद्ध शास्त्रों में बताए अनुसार — शुद्ध संस्कृत मंत्रोच्चार, उचित संकल्प और संपूर्ण विधि के साथ — संपन्न किया जाता है, ताकि हर परिवार को विधि का पूर्ण आध्यात्मिक फल प्राप्त हो।",
+    aboutTitle: "कंदर्प पाठक (गल्ला महाराज) के बारे में",
+    aboutP1: "कंदर्प पाठक — जिन्हें सभी प्रेम से गल्ला महाराज के नाम से जानते हैं — ब्राह्मण फलिया, वासद के कर्मकांडी ब्राह्मण हैं, जो सनातन धर्म की वैदिक परंपराओं को जीवित रखने के लिए समर्पित हैं। प्रत्येक यज्ञ, शांति, संस्कार, कथा और श्राद्ध शास्त्रों में बताए अनुसार — शुद्ध संस्कृत मंत्रोच्चार, उचित संकल्प और संपूर्ण विधि के साथ — संपन्न किया जाता है, ताकि हर परिवार को विधि का पूर्ण आध्यात्मिक फल प्राप्त हो।",
     aboutP2: "कर्मकांड के साथ वे ज्योतिष सेवा भी प्रदान करते हैं — जन्माक्षर (जन्म कुंडली), कुंडली मिलान, शुभ मुहूर्त और वास्तुशास्त्र मार्गदर्शन — जिससे परिवार जीवन के महत्वपूर्ण निर्णय ग्रहों के अनुकूल ले सकें।",
 
     whyTitle: "परिवार हम पर विश्वास क्यों करते हैं",
@@ -211,7 +211,7 @@ window.KK_I18N = {
     langName: "ગુજરાતી",
     brand: "કર્મકાંડ બાય કંદર્પ",
     brandShort: "કર્મકાંડ",
-    name: "કંદર્પ પાઠક",
+    name: "કંદર્પ પાઠક (ગલ્લા મહારાજ)",
     mangal: "॥ શ્રી ગણેશાય નમઃ ॥",
     nav: { home: "પરિચય", karmakand: "કર્મકાંડ", jyotish: "જ્યોતિષ", gallery: "ગેલેરી" },
     pageTitle: { home: "પરિચય", karmakand: "કર્મકાંડ સેવાઓ", jyotish: "જ્યોતિષ સેવા", gallery: "ગેલેરી" },
@@ -222,8 +222,8 @@ window.KK_I18N = {
     ctaCall: "કૉલ કરો",
     ctaServices: "બધી સેવાઓ જુઓ",
 
-    aboutTitle: "કંદર્પ પાઠક વિશે",
-    aboutP1: "કંદર્પ પાઠક બ્રાહ્મણ ફળિયું, વાસદના કર્મકાંડી બ્રાહ્મણ છે, જેઓ સનાતન ધર્મની વૈદિક પરંપરાઓને જીવંત રાખવા સમર્પિત છે. દરેક યજ્ઞ, શાંતિ, સંસ્કાર, કથા અને શ્રાદ્ધ શાસ્ત્રોમાં બતાવ્યા મુજબ — શુદ્ધ સંસ્કૃત મંત્રોચ્ચાર, યોગ્ય સંકલ્પ અને સંપૂર્ણ વિધિ સાથે — કરવામાં આવે છે, જેથી દરેક પરિવારને વિધિનું પૂર્ણ આધ્યાત્મિક ફળ મળે.",
+    aboutTitle: "કંદર્પ પાઠક (ગલ્લા મહારાજ) વિશે",
+    aboutP1: "કંદર્પ પાઠક — જેમને સૌ પ્રેમથી ગલ્લા મહારાજ તરીકે ઓળખે છે — બ્રાહ્મણ ફળિયું, વાસદના કર્મકાંડી બ્રાહ્મણ છે, જેઓ સનાતન ધર્મની વૈદિક પરંપરાઓને જીવંત રાખવા સમર્પિત છે. દરેક યજ્ઞ, શાંતિ, સંસ્કાર, કથા અને શ્રાદ્ધ શાસ્ત્રોમાં બતાવ્યા મુજબ — શુદ્ધ સંસ્કૃત મંત્રોચ્ચાર, યોગ્ય સંકલ્પ અને સંપૂર્ણ વિધિ સાથે — કરવામાં આવે છે, જેથી દરેક પરિવારને વિધિનું પૂર્ણ આધ્યાત્મિક ફળ મળે.",
     aboutP2: "કર્મકાંડની સાથે તેઓ જ્યોતિષ સેવા પણ આપે છે — જન્માક્ષર, કુંડળી મેળાપક, શુભ મુહૂર્ત અને વાસ્તુશાસ્ત્ર માર્ગદર્શન — જેથી પરિવારો જીવનના મહત્વના નિર્ણયો ગ્રહોને અનુકૂળ રીતે લઈ શકે.",
 
     whyTitle: "પરિવારો અમારા પર વિશ્વાસ કેમ કરે છે",
