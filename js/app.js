@@ -13,6 +13,14 @@
   var GALLERY = (window.KK_GALLERY || []).slice();
   var LANGS = ["en", "hi", "gu"];
   var ROUTES = ["home", "karmakand", "jyotish", "gallery"];
+  var EXTRA_ICONS = { "chevron-up": '<path d="m18 15-6-6-6 6" />' };
+  var TO_TOP_LABEL = { en: "Back to top", hi: "ऊपर जाएँ", gu: "ઉપર જાઓ" };
+
+  function prefersReducedMotion() {
+    return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }
+  var ANIM_OK = typeof IntersectionObserver !== "undefined" && !prefersReducedMotion();
+  if (ANIM_OK) document.documentElement.classList.add("js-anim");
 
   var state = {
     lang: pickLang(),
@@ -46,7 +54,7 @@
     });
   }
   function ic(name) {
-    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[name] || ICONS.sparkles || "") + "</svg>";
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[name] || EXTRA_ICONS[name] || ICONS.sparkles || "") + "</svg>";
   }
   function waIcon() {
     return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + window.KK_WA_PATH + '"/></svg>';
@@ -87,11 +95,12 @@
       "<small>© " + new Date().getFullYear() + " · " + esc(t("name")) + " · " + esc(CFG.phoneDisplay) + "</small>" +
       "</footer>";
   }
-  function svcCard(s) {
+  function svcCard(s, idx) {
     var hasD = !!detailOf(s.id);
+    var stagger = (typeof idx === "number" ? idx : 0) % 6;
     var wa = '<a class="btn btn-wa btn-sm' + (hasD ? "" : " btn-block") + '" target="_blank" rel="noopener" href="' + esc(waLink(serviceMsg(s))) + '">' +
       waIcon() + "<span>" + esc(hasD ? t("bookShort") : t("book")) + "</span></a>";
-    return '<article class="leaf svc' + (s.star ? " has-star" : "") + (hasD ? " clickable" : "") + '" id="svc-' + s.id + '"' + (hasD ? ' data-card="' + s.id + '"' : "") + ">" +
+    return '<article class="leaf svc reveal' + (s.star ? " has-star" : "") + (hasD ? " clickable" : "") + '" style="--i:' + stagger + '" id="svc-' + s.id + '"' + (hasD ? ' data-card="' + s.id + '"' : "") + ">" +
       (s.star ? '<span class="star-badge">' + ic("star") + esc(t("featured")) + "</span>" : "") +
       '<div class="svc-top"><span class="gi">' + ic(s.ic) + "</span>" +
       "<div><h3>" + esc(sTitle(s)) + '</h3><span class="tag">' + esc(catName(s.cat)) + "</span></div></div>" +
@@ -178,52 +187,123 @@
       "</svg>";
   }
 
+  /* ---------------- scroll-reveal observer ---------------- */
+  var revealIO = null;
+  function getRevealIO() {
+    if (!ANIM_OK) return null;
+    if (!revealIO) {
+      revealIO = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting || entry.intersectionRatio > 0) {
+            entry.target.classList.add("in");
+            revealIO.unobserve(entry.target);
+          }
+        });
+      }, { rootMargin: "0px 0px 24px 0px", threshold: 0.01 });
+    }
+    return revealIO;
+  }
+  function isInActivePage(el) {
+    var page = el && el.closest ? el.closest(".page") : null;
+    return !page || page.classList.contains("active");
+  }
+  function observeReveals(root) {
+    var scope = root || $(".page.active");
+    if (!scope || !isInActivePage(scope)) return;
+    var items = $all(".reveal:not(.in)", scope);
+    if (!items.length) return;
+    if (!ANIM_OK || prefersReducedMotion()) {
+      items.forEach(function (el) { el.classList.add("in"); });
+      return;
+    }
+    var io = getRevealIO();
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    var nearBottom = window.scrollY + vh >= document.documentElement.scrollHeight - 40;
+    items.forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if ((r.height > 0 || r.width > 0) && (nearBottom || r.top < vh + 24)) {
+        el.classList.add("in");
+        io.unobserve(el);
+      } else {
+        io.observe(el);
+      }
+    });
+  }
+  function revealVisible(root) {
+    var scope = root || $(".page.active");
+    if (!scope || !isInActivePage(scope)) return;
+    var items = $all(".reveal:not(.in)", scope);
+    if (!items.length) return;
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    var nearBottom = window.scrollY + vh >= document.documentElement.scrollHeight - 40;
+    var io = revealIO;
+    items.forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if ((r.height > 0 || r.width > 0) && (nearBottom || r.top < vh + 24)) {
+        el.classList.add("in");
+        if (io) io.unobserve(el);
+      }
+    });
+  }
+
   /* ================= PAGES ================= */
   function renderHome() {
     var el = $("#page-home");
-    var why = t("why").map(function (w) {
-      return '<div class="leaf"><span class="gi">' + ic(w[0]) + "</span><h3>" + esc(w[1]) + "</h3><p>" + esc(w[2]) + "</p></div>";
+    var why = t("why").map(function (w, i) {
+      return '<div class="leaf reveal" style="--i:' + (i % 6) + '"><span class="gi">' + ic(w[0]) + "</span><h3>" + esc(w[1]) + "</h3><p>" + esc(w[2]) + "</p></div>";
     }).join("");
     var mainIds = [["navchandi-yagna", "karmakand"], ["vastu-shanti", "karmakand"], ["birth-kundali", "jyotish"], ["vastu-guidance", "jyotish"]];
-    var tiles = mainIds.map(function (m) {
+    var tiles = mainIds.map(function (m, i) {
       var s = findService(m[0]);
-      return '<a class="leaf tile" href="#/' + m[1] + "?s=" + s.id + '"><span class="gi gi-lg saffron">' + ic(s.ic) + "</span><h3>" + esc(sTitle(s)) + '</h3><span class="go">' + esc(t("nav." + m[1])) + ic("arrow-right") + "</span></a>";
+      return '<a class="leaf tile reveal" style="--i:' + (i % 6) + '" href="#/' + m[1] + "?s=" + s.id + '"><span class="gi gi-lg saffron">' + ic(s.ic) + "</span><h3>" + esc(sTitle(s)) + '</h3><span class="go">' + esc(t("nav." + m[1])) + ic("arrow-right") + "</span></a>";
     }).join("");
-    var stats = t("stats").map(function (s) { return '<div class="leaf stat"><b>' + esc(s[0]) + "</b><span>" + esc(s[1]) + "</span></div>"; }).join("");
+    var stats = t("stats").map(function (s, i) {
+      return '<div class="leaf stat reveal" style="--i:' + (i % 6) + '"><b>' + esc(s[0]) + "</b><span>" + esc(s[1]) + "</span></div>";
+    }).join("");
     var mapUrl = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(CFG.mapQuery);
     var mapEmbed = "https://maps.google.com/maps?q=" + encodeURIComponent(CFG.mapQuery) + "&t=&z=16&ie=UTF8&iwloc=&output=embed";
+    var portraitLabel = t("name") + " · " + t("brand");
 
     el.innerHTML =
       '<div class="hero">' +
-        '<div class="mangal">' + esc(t("mangal")) + "</div>" +
-        '<div class="hero-kicker">' + ic("sparkles").replace("<svg", '<svg width="16" height="16"') + esc(t("heroKicker")) + "</div>" +
-        '<h1 class="display">' + esc(t("brand")) + "</h1>" +
-        '<div class="hero-name">' + esc(t("name")) + "</div>" +
-        '<p class="hero-tag">' + esc(t("heroTag")) + "</p>" +
-        '<div class="hero-cta">' +
-          '<a class="btn btn-wa btn-block" target="_blank" rel="noopener" href="' + esc(waLink(t("waHello") + "\n" + t("waGeneral"))) + '">' + waIcon() + "<span>" + esc(t("ctaWa")) + "</span></a>" +
-          '<div class="row">' +
-            '<a class="btn btn-saffron" href="tel:+' + CFG.phone + '">' + ic("phone") + "<span>" + esc(t("ctaCall")) + "</span></a>" +
-            '<a class="btn btn-ghost" href="#/karmakand">' + ic("book-open-text") + "<span>" + esc(t("ctaServices")) + "</span></a>" +
+        '<div class="hero-top">' +
+          '<div class="mangal">' + esc(t("mangal")) + "</div>" +
+          '<div class="hero-kicker">' + ic("sparkles").replace("<svg", '<svg width="16" height="16"') + esc(t("heroKicker")) + "</div>" +
+        "</div>" +
+        '<div class="hero-portrait-wrap">' +
+          '<button type="button" class="hero-portrait" id="heroPortraitBtn" aria-label="' + esc(portraitLabel) + '">' +
+            '<img src="images/galla-maharaj.jpg" alt="' + esc(portraitLabel) + '" width="864" height="1152" fetchpriority="high" decoding="async" />' +
+          "</button>" +
+        "</div>" +
+        '<div class="hero-main">' +
+          '<h1 class="display">' + esc(t("brand")) + "</h1>" +
+          '<div class="hero-name">' + esc(t("name")) + "</div>" +
+          '<p class="hero-tag">' + esc(t("heroTag")) + "</p>" +
+          '<div class="hero-cta">' +
+            '<a class="btn btn-wa btn-block" target="_blank" rel="noopener" href="' + esc(waLink(t("waHello") + "\n" + t("waGeneral"))) + '">' + waIcon() + "<span>" + esc(t("ctaWa")) + "</span></a>" +
+            '<div class="row">' +
+              '<a class="btn btn-saffron" href="tel:+' + CFG.phone + '">' + ic("phone") + "<span>" + esc(t("ctaCall")) + "</span></a>" +
+              '<a class="btn btn-ghost" href="#/karmakand">' + ic("book-open-text") + "<span>" + esc(t("ctaServices")) + "</span></a>" +
+            "</div>" +
           "</div>" +
         "</div>" +
       "</div>" +
       '<div class="stats">' + stats + "</div>" +
 
-      '<section class="sec">' +
+      '<section class="sec reveal">' +
         '<div class="leaf about-card">' +
           '<div class="about-head"><span class="gi gi-lg">ॐ</span><h2>' + esc(t("aboutTitle")) + "</h2></div>" +
           "<p>" + esc(t("aboutP1")) + "</p><p>" + esc(t("aboutP2")) + "</p>" +
         "</div>" +
       "</section>" +
 
-      '<section class="sec"><h2 class="sec-title">' + esc(t("whyTitle")) + "</h2>" + orn() + '<div class="why" style="margin-top:14px">' + why + "</div></section>" +
+      '<section class="sec"><h2 class="sec-title reveal">' + esc(t("whyTitle")) + "</h2>" + orn() + '<div class="why" style="margin-top:14px">' + why + "</div></section>" +
 
-      '<section class="sec"><h2 class="sec-title">' + esc(t("mainTitle")) + "</h2>" + orn() +
-        '<p class="sec-sub">' + esc(t("mainSub")) + '</p><div class="tiles">' + tiles + "</div></section>" +
+      '<section class="sec"><h2 class="sec-title reveal">' + esc(t("mainTitle")) + "</h2>" + orn() +
+        '<p class="sec-sub reveal">' + esc(t("mainSub")) + '</p><div class="tiles">' + tiles + "</div></section>" +
 
       '<div class="two-col sec">' +
-        '<section class="sec leaf">' +
+        '<section class="sec leaf reveal" style="--i:0">' +
           '<div class="form-head"><span class="gi saffron">' + ic("send") + "</span><div><h2>" + esc(t("enquiryTitle")) + "</h2><p>" + esc(t("enquirySub")) + "</p></div></div>" +
           '<form class="form" id="enquiryForm" novalidate>' +
             '<div class="field"><label for="eqName">' + esc(t("fName")) + '</label><input id="eqName" name="name" autocomplete="name" required /></div>' +
@@ -236,7 +316,7 @@
             '<button class="btn btn-wa btn-block" type="submit">' + waIcon() + "<span>" + esc(t("fSend")) + "</span></button>" +
           "</form>" +
         "</section>" +
-        '<section class="sec leaf">' +
+        '<section class="sec leaf reveal" style="--i:1">' +
           '<div class="form-head"><span class="gi saffron">' + ic("map-pin") + "</span><div><h2>" + esc(t("contactTitle")) + "</h2></div></div>" +
           '<div class="contact-list">' +
             '<div class="c-row"><span class="gi gi-sm">' + ic("map-pin") + "</span><div><small>" + esc(t("addrLabel")) + '</small><span class="v">' + esc(t("address")) + "</span></div></div>" +
@@ -250,6 +330,14 @@
         "</section>" +
       "</div>" +
       footer();
+
+    var portraitBtn = $("#heroPortraitBtn", el);
+    if (portraitBtn) {
+      portraitBtn.addEventListener("click", function () {
+        state.lbList = [{ src: "images/galla-maharaj.jpg", caption: t("name") + " · " + t("brand") }];
+        openLb(0);
+      });
+    }
 
     $("#enquiryForm").addEventListener("submit", function (e) {
       e.preventDefault();
@@ -268,6 +356,7 @@
       if (f.msg.value.trim()) lines.push(t("waMsg") + ": " + f.msg.value.trim());
       openWa(lines.join("\n"));
     });
+    observeReveals(el);
   }
 
   /* ---------- Karmakand ---------- */
@@ -338,13 +427,14 @@
       KK_CATS.forEach(function (c) {
         var group = list.filter(function (s) { return s.cat === c; });
         if (!group.length) return;
-        html += '<div class="cat-head"><span class="gi gi-sm saffron">' + ic(CATS[c].ic) + "</span><h2>" + esc(catName(c)) + "</h2></div>" +
+        html += '<div class="cat-head reveal"><span class="gi gi-sm saffron">' + ic(CATS[c].ic) + "</span><h2>" + esc(catName(c)) + "</h2></div>" +
           '<div class="svc-grid">' + group.map(svcCard).join("") + "</div>";
       });
     } else {
       html += '<div class="svc-grid" style="margin-top:10px">' + list.map(svcCard).join("") + "</div>";
     }
     box.innerHTML = html;
+    observeReveals(box);
   }
 
   /* ---------- Jyotish ---------- */
@@ -353,7 +443,7 @@
     var list = SERVICES.filter(function (s) { return s.cat === "jyotish"; });
     var names = t("rashi"), west = t("rashiEn"), letters = t("letters");
     var rashis = names.map(function (n, i) {
-      return '<div class="rashi"><span class="glyph" aria-hidden="true">' + GLYPHS[i] + "\uFE0E</span><b>" + esc(n) + "</b>" +
+      return '<div class="rashi reveal" style="--i:' + (i % 6) + '"><span class="glyph" aria-hidden="true">' + GLYPHS[i] + "\uFE0E</span><b>" + esc(n) + "</b>" +
         (state.lang !== "en" || n !== west[i] ? "<small>" + esc(west[i]) + "</small>" : "") +
         '<span class="letters">' + esc(letters[i]) + "</span></div>";
     }).join("");
@@ -361,11 +451,11 @@
     el.innerHTML =
       '<div class="page-head"><div class="mangal">' + esc(t("mangal")) + "</div>" +
         '<h1 class="display">' + esc(t("jyTitle")) + "</h1>" + orn() + "<p>" + esc(t("jySub")) + "</p></div>" +
-      '<div class="wheel-wrap">' + wheelSvg() + "</div>" +
-      '<section class="sec leaf"><div class="about-head"><span class="gi gi-lg saffron">' + ic("sun-moon") + "</span><h2>" + esc(t("jyTitle")) + "</h2></div><p style=\"margin:0\">" + esc(t("jyIntro")) + "</p></section>" +
+      '<div class="wheel-wrap reveal">' + wheelSvg() + "</div>" +
+      '<section class="sec leaf reveal"><div class="about-head"><span class="gi gi-lg saffron">' + ic("sun-moon") + "</span><h2>" + esc(t("jyTitle")) + "</h2></div><p style=\"margin:0\">" + esc(t("jyIntro")) + "</p></section>" +
       '<section class="sec"><div class="svc-grid">' + list.map(svcCard).join("") + "</div></section>" +
-      '<section class="sec"><h2 class="sec-title">' + esc(t("rashiTitle")) + "</h2>" + orn() + '<p class="sec-sub">' + esc(t("rashiSub")) + '</p><div class="rashi-grid">' + rashis + "</div></section>" +
-      '<section class="sec leaf">' +
+      '<section class="sec"><h2 class="sec-title reveal">' + esc(t("rashiTitle")) + "</h2>" + orn() + '<p class="sec-sub reveal">' + esc(t("rashiSub")) + '</p><div class="rashi-grid">' + rashis + "</div></section>" +
+      '<section class="sec leaf reveal">' +
         '<div class="form-head"><span class="gi saffron">' + ic("scroll-text") + "</span><div><h2>" + esc(t("kundliFormTitle")) + "</h2><p>" + esc(t("kundliFormSub")) + "</p></div></div>" +
         '<form class="form" id="kundliForm" novalidate>' +
           '<div class="field"><label for="kfName">' + esc(t("fName")) + '</label><input id="kfName" name="name" autocomplete="name" required /></div>' +
@@ -396,6 +486,7 @@
       if (f.q.value.trim()) lines.push(t("waQuestion") + ": " + f.q.value.trim());
       openWa(lines.join("\n"));
     });
+    observeReveals(el);
   }
 
   /* ---------- Gallery ---------- */
@@ -423,7 +514,7 @@
     var grid = list.length
       ? '<div class="gal-grid">' + list.map(function (g, i) {
           var cap = capOf(g);
-          return '<button type="button" class="gal-item" data-i="' + i + '" aria-label="' + esc(cap) + '">' +
+          return '<button type="button" class="gal-item reveal" style="--i:' + (i % 6) + '" data-i="' + i + '" aria-label="' + esc(cap) + '">' +
             '<img src="' + esc(g.src) + '" alt="' + esc(cap) + '" loading="lazy" decoding="async" />' +
             (cap ? '<span class="cap">' + esc(cap) + "</span>" : "") + "</button>";
         }).join("") + "</div>"
@@ -439,19 +530,34 @@
       b.addEventListener("click", function () { state.galCat = b.getAttribute("data-gcat"); renderGallery(); });
     });
     $all(".gal-item", el).forEach(function (b) {
-      b.addEventListener("click", function () { openLb(+b.getAttribute("data-i")); });
+      b.addEventListener("click", function () {
+        state.lbList = list;
+        openLb(+b.getAttribute("data-i"));
+      });
     });
+    observeReveals(el);
   }
 
   /* ---------- Lightbox ---------- */
   var lb = null;
+  var lbCloseTimer = null;
+  var lbClosing = false;
+  var lbTrigger = null;
   function openLb(i) {
     lb = lb || $("#lightbox");
+    if (lbCloseTimer) { clearTimeout(lbCloseTimer); lbCloseTimer = null; }
+    lbClosing = false;
+    lb.classList.remove("closing");
+    if (lb.hidden) lbTrigger = document.activeElement;
     state.lbIndex = i;
     showLb();
     lb.hidden = false;
+    lb.classList.remove("open");
+    void lb.offsetWidth;
+    lb.classList.add("open");
     document.body.style.overflow = "hidden";
-    $(".lb-close", lb).focus();
+    updateToTop();
+    $(".lb-close", lb).focus({ preventScroll: true });
   }
   function showLb() {
     var list = state.lbList;
@@ -461,15 +567,27 @@
     var img = $("#lbImg");
     img.src = item.src;
     img.alt = capOf(item);
-    $("#lbCap").textContent = capOf(item) + "  ·  " + (state.lbIndex + 1) + " / " + list.length;
     var multi = list.length > 1;
+    $("#lbCap").textContent = capOf(item) + (multi ? "  ·  " + (state.lbIndex + 1) + " / " + list.length : "");
     $(".lb-prev", lb).style.display = multi ? "" : "none";
     $(".lb-next", lb).style.display = multi ? "" : "none";
   }
   function closeLb() {
-    if (!lb) return;
-    lb.hidden = true;
-    document.body.style.overflow = "";
+    if (!lb || lb.hidden || lbClosing) return;
+    var finish = function () {
+      lbCloseTimer = null;
+      lbClosing = false;
+      lb.hidden = true;
+      lb.classList.remove("open", "closing");
+      if (!sheet.id) document.body.style.overflow = "";
+      updateToTop();
+      if (lbTrigger && lbTrigger.focus && document.contains(lbTrigger)) lbTrigger.focus({ preventScroll: true });
+      lbTrigger = null;
+    };
+    if (prefersReducedMotion()) { finish(); return; }
+    lbClosing = true;
+    lb.classList.add("closing");
+    lbCloseTimer = setTimeout(finish, 200);
   }
   function initLightbox() {
     lb = $("#lightbox");
@@ -478,7 +596,7 @@
     $(".lb-next", lb).addEventListener("click", function (e) { e.stopPropagation(); state.lbIndex++; showLb(); });
     lb.addEventListener("click", function (e) { if (e.target === lb || e.target.classList.contains("lb-figure")) closeLb(); });
     document.addEventListener("keydown", function (e) {
-      if (lb.hidden) return;
+      if (lb.hidden || lbClosing) return;
       if (e.key === "Escape") closeLb();
       if (e.key === "ArrowLeft") { state.lbIndex--; showLb(); }
       if (e.key === "ArrowRight") { state.lbIndex++; showLb(); }
@@ -495,13 +613,13 @@
   }
 
   /* ---------- Service detail sheet ---------- */
-  var sheet = { el: null, id: null, pushed: false };
+  var sheet = { el: null, id: null, pushed: false, closeTimer: null, closing: false };
   function openDetail(id) {
     sheet.pushed = true;
     location.hash = "#/" + (state.route || "karmakand") + "?d=" + encodeURIComponent(id);
   }
   function closeDetail() {
-    if (!sheet.id) return;
+    if (!sheet.id || sheet.closing) return;
     if (sheet.pushed) { sheet.pushed = false; history.back(); }
     else {
       history.replaceState(null, "", "#/" + state.route);
@@ -531,27 +649,49 @@
   }
   function showSheet(id) {
     sheet.el = sheet.el || $("#sheet");
-    var wasOpen = !!sheet.id;
+    if (sheet.closeTimer) { clearTimeout(sheet.closeTimer); sheet.closeTimer = null; }
+    var wasClosing = sheet.closing;
+    sheet.closing = false;
+    sheet.el.classList.remove("closing");
+    var wasOpen = !!sheet.id && !wasClosing && !sheet.el.hidden;
     sheet.id = id;
     if (!renderSheet()) { sheet.id = null; return; }
     sheet.el.hidden = false;
+    $(".sheet", sheet.el).style.transform = "";
     document.body.style.overflow = "hidden";
+    updateToTop();
     $(".sheet", sheet.el).scrollTop = 0;
     if (!wasOpen) {
       sheet.el.classList.remove("open"); void sheet.el.offsetWidth; sheet.el.classList.add("open");
-      setTimeout(function () { var c = $(".sheet-close", sheet.el); if (c) c.focus({ preventScroll: true }); }, 50);
+      setTimeout(function () {
+        if (sheet.id && !sheet.closing) {
+          var c = $(".sheet-close", sheet.el);
+          if (c) c.focus({ preventScroll: true });
+        }
+      }, 50);
     }
   }
   function hideSheet() {
-    if (!sheet.el || !sheet.id) return;
+    if (!sheet.el || !sheet.id || sheet.closing) return;
     var lastId = sheet.id;
     sheet.id = null;
-    sheet.el.hidden = true;
-    sheet.el.classList.remove("open");
-    $(".sheet", sheet.el).style.transform = "";
-    document.body.style.overflow = "";
-    var card = document.getElementById("svc-" + lastId);
-    if (card) { var b = card.querySelector("[data-open]"); if (b) b.focus({ preventScroll: true }); }
+    var panel = $(".sheet", sheet.el);
+    var finish = function () {
+      sheet.closeTimer = null;
+      sheet.closing = false;
+      sheet.el.hidden = true;
+      sheet.el.classList.remove("open", "closing");
+      panel.style.transform = "";
+      if (!lb || lb.hidden) document.body.style.overflow = "";
+      updateToTop();
+      var card = document.getElementById("svc-" + lastId);
+      if (card) { var b = card.querySelector("[data-open]"); if (b) b.focus({ preventScroll: true }); }
+    };
+    if (prefersReducedMotion()) { finish(); return; }
+    sheet.closing = true;
+    panel.style.transform = "";
+    sheet.el.classList.add("closing");
+    sheet.closeTimer = setTimeout(finish, 200);
   }
   function shareService(s) {
     var url = location.href;
@@ -609,6 +749,12 @@
     $(".lb-close").setAttribute("aria-label", t("close"));
     $(".lb-prev").setAttribute("aria-label", t("prev"));
     $(".lb-next").setAttribute("aria-label", t("next"));
+    var toTop = $("#toTop");
+    if (toTop) {
+      var lbl = TO_TOP_LABEL[state.lang] || TO_TOP_LABEL.en;
+      toTop.setAttribute("aria-label", lbl);
+      toTop.title = lbl;
+    }
   }
   function renderAll() {
     applyStatic();
@@ -624,8 +770,17 @@
     state.lang = l;
     try { localStorage.setItem("kk-lang", l); } catch (e) {}
     var y = window.scrollY;
+    var app = $("#app");
     renderAll();
     window.scrollTo(0, y);
+    observeReveals($(".page.active"));
+    if (app && !prefersReducedMotion()) {
+      clearTimeout(setLang._t);
+      app.classList.remove("lang-fade");
+      void app.offsetWidth;
+      app.classList.add("lang-fade");
+      setLang._t = setTimeout(function () { app.classList.remove("lang-fade"); }, 350);
+    }
     syncTopbar();
     toast(I18N[l].langName);
   }
@@ -648,9 +803,24 @@
   }
   function onRoute() {
     var r = parseHash();
-    var changed = r.route !== state.route;
+    var prevRoute = state.route;
+    var prevIdx = ROUTES.indexOf(prevRoute);
+    var nextIdx = ROUTES.indexOf(r.route);
+    var changed = r.route !== prevRoute;
+    var dir = prevIdx < 0 ? "fade" : (nextIdx > prevIdx ? "fwd" : "back");
     state.route = r.route;
-    $all(".page").forEach(function (p) { p.classList.toggle("active", p.getAttribute("data-page") === r.route); });
+
+    var activePage = null;
+    $all(".page").forEach(function (p) {
+      var isTarget = p.getAttribute("data-page") === r.route;
+      if (isTarget) {
+        if (changed) p.setAttribute("data-dir", dir);
+        activePage = p;
+      } else {
+        p.removeAttribute("data-dir");
+      }
+      p.classList.toggle("active", isTarget);
+    });
     $all(".bottom-nav a").forEach(function (a) {
       var on = a.getAttribute("data-nav") === r.route;
       a.classList.toggle("on", on);
@@ -668,16 +838,58 @@
       setTimeout(function () {
         var card = document.getElementById("svc-" + r.params.s);
         if (!card) return;
-        card.scrollIntoView({ behavior: "smooth", block: "center" });
+        card.classList.add("in");
+        card.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "center" });
         card.classList.remove("flash"); void card.offsetWidth; card.classList.add("flash");
+        setTimeout(function () { revealVisible(activePage); }, 250);
       }, changed ? 120 : 20);
     } else if (changed) {
       window.scrollTo(0, 0);
     }
+    observeReveals(activePage);
+    requestAnimationFrame(function () { revealVisible(activePage); });
+    updateToTop();
     setTimeout(checkStuck, 60);
   }
 
-  /* ---------- sticky toolbar (Karmakand search) ---------- */
+  /* ---------- sticky toolbar & back-to-top ---------- */
+  var toTopBtn = null;
+  var toTopHideTimer = null;
+  function updateToTop() {
+    toTopBtn = toTopBtn || $("#toTop");
+    if (!toTopBtn) return;
+    var overlayOpen = !!(sheet.id || sheet.closing || (lb && !lb.hidden));
+    var show = !overlayOpen && window.scrollY > 480;
+    if (show) {
+      if (toTopHideTimer) { clearTimeout(toTopHideTimer); toTopHideTimer = null; }
+      if (toTopBtn.hidden) {
+        toTopBtn.hidden = false;
+        void toTopBtn.offsetWidth;
+      }
+      toTopBtn.classList.add("show");
+    } else {
+      toTopBtn.classList.remove("show");
+      if (!toTopBtn.hidden) {
+        if (overlayOpen || prefersReducedMotion()) {
+          if (toTopHideTimer) { clearTimeout(toTopHideTimer); toTopHideTimer = null; }
+          toTopBtn.hidden = true;
+        } else if (!toTopHideTimer) {
+          toTopHideTimer = setTimeout(function () {
+            toTopBtn.hidden = true;
+            toTopHideTimer = null;
+          }, 260);
+        }
+      }
+    }
+  }
+  function initToTop() {
+    toTopBtn = $("#toTop");
+    if (!toTopBtn) return;
+    toTopBtn.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" });
+    });
+    updateToTop();
+  }
   function syncTopbar() {
     var h = $(".topbar").offsetHeight;
     $all(".toolbar").forEach(function (tb) { tb.style.top = h + "px"; });
@@ -688,6 +900,17 @@
     if (!tb || state.route !== "karmakand") return;
     var h = $(".topbar").offsetHeight;
     tb.classList.toggle("stuck", tb.getBoundingClientRect().top <= h + 1 && window.scrollY > 40);
+  }
+  var scrollTicking = false;
+  function onScroll() {
+    if (scrollTicking) return;
+    scrollTicking = true;
+    requestAnimationFrame(function () {
+      scrollTicking = false;
+      checkStuck();
+      updateToTop();
+      revealVisible();
+    });
   }
 
   /* ================= Init ================= */
@@ -700,10 +923,11 @@
     });
     initLightbox();
     initSheet();
+    initToTop();
     renderAll();
     window.addEventListener("hashchange", onRoute);
-    window.addEventListener("scroll", checkStuck, { passive: true });
-    window.addEventListener("resize", syncTopbar);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", function () { syncTopbar(); revealVisible(); });
     state.route = "";
     onRoute();
     syncTopbar();
