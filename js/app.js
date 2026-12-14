@@ -272,7 +272,7 @@
         "</div>" +
         '<div class="hero-portrait-wrap">' +
           '<button type="button" class="hero-portrait" id="heroPortraitBtn" aria-label="' + esc(portraitLabel) + '">' +
-            '<img src="images/galla-maharaj.jpg" alt="' + esc(portraitLabel) + '" width="864" height="1152" fetchpriority="high" decoding="async" />' +
+            '<img src="images/galla-maharaj.jpg?v=2" alt="' + esc(portraitLabel) + '" width="864" height="1152" fetchpriority="high" decoding="async" />' +
           "</button>" +
         "</div>" +
         '<div class="hero-main">' +
@@ -334,7 +334,7 @@
     var portraitBtn = $("#heroPortraitBtn", el);
     if (portraitBtn) {
       portraitBtn.addEventListener("click", function () {
-        state.lbList = [{ src: "images/galla-maharaj.jpg", caption: t("name") + " · " + t("brand") }];
+        state.lbList = [{ src: "images/galla-maharaj.jpg?v=2", caption: t("name") + " · " + t("brand") }];
         openLb(0);
       });
     }
