@@ -191,6 +191,7 @@
     }).join("");
     var stats = t("stats").map(function (s) { return '<div class="leaf stat"><b>' + esc(s[0]) + "</b><span>" + esc(s[1]) + "</span></div>"; }).join("");
     var mapUrl = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(CFG.mapQuery);
+    var mapEmbed = "https://maps.google.com/maps?q=" + encodeURIComponent(CFG.mapQuery) + "&t=&z=16&ie=UTF8&iwloc=&output=embed";
 
     el.innerHTML =
       '<div class="hero">' +
@@ -241,6 +242,7 @@
             '<div class="c-row"><span class="gi gi-sm">' + ic("map-pin") + "</span><div><small>" + esc(t("addrLabel")) + '</small><span class="v">' + esc(t("address")) + "</span></div></div>" +
             '<div class="c-row"><span class="gi gi-sm">' + ic("phone") + "</span><div><small>" + esc(t("phoneLabel")) + '</small><a href="tel:+' + CFG.phone + '">' + esc(CFG.phoneDisplay) + "</a></div></div>" +
           "</div>" +
+          '<div class="map-box"><iframe src="' + esc(mapEmbed) + '" title="' + esc(t("address")) + '" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>' +
           '<div class="c-actions">' +
             '<a class="btn btn-saffron btn-sm" href="tel:+' + CFG.phone + '">' + ic("phone") + "<span>" + esc(t("ctaCall")) + "</span></a>" +
             '<a class="btn btn-ghost btn-sm" target="_blank" rel="noopener" href="' + esc(mapUrl) + '">' + ic("navigation") + "<span>" + esc(t("mapBtn")) + "</span></a>" +

@@ -4,16 +4,16 @@
 window.KK_CONFIG = {
   phone: "919974283252",          // WhatsApp / call number with country code (no + or spaces)
   phoneDisplay: "+91 99742 83252",
-  mapQuery: "Brahman Faliyu, Moti Khadki, Vasad, Gujarat",
+  mapQuery: "Brahman Faliyu, Moti Khadki, Vasad, Anand, Gujarat 388306",
   defaultLang: "en"               // "en" | "hi" | "gu"
 };
 
 window.KK_I18N = {
   en: {
     langName: "English",
-    brand: "Karmakand by Kandarp",
+    brand: "Karmakand by Galla Maharaj",
     brandShort: "Karmakand",
-    name: "Kandarp Pathak (Galla Maharaj)",
+    name: "Kandarp Pathak",
     mangal: "॥ Shri Ganeshaya Namah ॥",
     nav: { home: "Introduction", karmakand: "Karmakand", jyotish: "Jyotish", gallery: "Gallery" },
     pageTitle: { home: "Introduction", karmakand: "Karmakand Services", jyotish: "Jyotish Seva", gallery: "Gallery" },
@@ -97,7 +97,7 @@ window.KK_I18N = {
     footerNote: "Vedic Karmakand & Jyotish — Vasad, Gujarat",
     waFab: "Chat on WhatsApp",
 
-    waHello: "Namaste Kandarp ji 🙏",
+    waHello: "Namaste Galla Maharaj (Kandarp ji) 🙏",
     waAbout: "I would like to know more about",
     waGeneral: "I would like to know about your Karmakand / Jyotish services.",
     waName: "Name", waService: "Service", waDate: "Date", waPlace: "Place", waMsg: "Message",
@@ -110,9 +110,9 @@ window.KK_I18N = {
 
   hi: {
     langName: "हिंदी",
-    brand: "कर्मकांड बाय कंदर्प",
+    brand: "कर्मकांड बाय गल्ला महाराज",
     brandShort: "कर्मकांड",
-    name: "कंदर्प पाठक (गल्ला महाराज)",
+    name: "कंदर्प पाठक",
     mangal: "॥ श्री गणेशाय नमः ॥",
     nav: { home: "परिचय", karmakand: "कर्मकांड", jyotish: "ज्योतिष", gallery: "गैलरी" },
     pageTitle: { home: "परिचय", karmakand: "कर्मकांड सेवाएँ", jyotish: "ज्योतिष सेवा", gallery: "गैलरी" },
@@ -196,7 +196,7 @@ window.KK_I18N = {
     footerNote: "वैदिक कर्मकांड एवं ज्योतिष — वासद, गुजरात",
     waFab: "व्हाट्सएप पर बात करें",
 
-    waHello: "नमस्ते कंदर्पजी 🙏",
+    waHello: "नमस्ते गल्ला महाराज (कंदर्पजी) 🙏",
     waAbout: "मुझे इसके बारे में जानकारी चाहिए:",
     waGeneral: "मुझे आपकी कर्मकांड / ज्योतिष सेवाओं के बारे में जानकारी चाहिए।",
     waName: "नाम", waService: "सेवा", waDate: "तारीख", waPlace: "स्थान", waMsg: "संदेश",
@@ -209,9 +209,9 @@ window.KK_I18N = {
 
   gu: {
     langName: "ગુજરાતી",
-    brand: "કર્મકાંડ બાય કંદર્પ",
+    brand: "કર્મકાંડ બાય ગલ્લા મહારાજ",
     brandShort: "કર્મકાંડ",
-    name: "કંદર્પ પાઠક (ગલ્લા મહારાજ)",
+    name: "કંદર્પ પાઠક",
     mangal: "॥ શ્રી ગણેશાય નમઃ ॥",
     nav: { home: "પરિચય", karmakand: "કર્મકાંડ", jyotish: "જ્યોતિષ", gallery: "ગેલેરી" },
     pageTitle: { home: "પરિચય", karmakand: "કર્મકાંડ સેવાઓ", jyotish: "જ્યોતિષ સેવા", gallery: "ગેલેરી" },
@@ -295,7 +295,7 @@ window.KK_I18N = {
     footerNote: "વૈદિક કર્મકાંડ અને જ્યોતિષ — વાસદ, ગુજરાત",
     waFab: "વોટ્સએપ પર વાત કરો",
 
-    waHello: "નમસ્તે કંદર્પભાઈ 🙏",
+    waHello: "નમસ્તે ગલ્લા મહારાજ (કંદર્પભાઈ) 🙏",
     waAbout: "મારે આ વિશે માહિતી જોઈએ છે:",
     waGeneral: "મારે આપની કર્મકાંડ / જ્યોતિષ સેવાઓ વિશે માહિતી જોઈએ છે.",
     waName: "નામ", waService: "સેવા", waDate: "તારીખ", waPlace: "સ્થળ", waMsg: "સંદેશ",
