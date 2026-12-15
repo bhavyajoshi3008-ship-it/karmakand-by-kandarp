@@ -28,14 +28,25 @@ window.KK_I18N = {
     aboutP1: "Kandarp Pathak is a Karmakandi Brahmin from Brahman Faliyu, Vasad, devoted to keeping alive the Vedic traditions of Sanatan Dharma. Every yajna, shanti, sanskar, katha and shraddha is performed strictly as prescribed in the scriptures — with pure Sanskrit mantra uchcharan, proper sankalp and the complete vidhi — so that each family receives the full spiritual fruit of the ritual.",
     aboutP2: "Along with Karmakand he offers Jyotish seva — Janmakshar (birth horoscope), Kundali Milan, Shubh Muhurat and Vastu Shastra guidance — helping families take life's important decisions in harmony with the planets.",
 
+    eduKicker: "Vedic Vidwat & Shastric Credentials",
     eduTitle: "Academic Qualifications",
-    eduSub: "Traditional shastric degrees earned through formal Vedic scholarship.",
+    eduSub: "Traditional shastric degrees earned through formal Vedic scholarship and Sanskrit study.",
+    eduFooter: "Every ritual unites authentic Karmakand vidhi, pure Paninian Sanskrit swara, and auspicious Parashari Jyotish muhurat.",
     edu: [
-      ["graduation-cap", "Master Degree in Karmakand", "Postgraduate academic qualification in Vedic Karmakand and traditional priesthood sciences."],
-      ["award", "Karmakand Bhushan", "Scriptural authority in Vedic rituals, Mahayagnas, Shraut-Smart anushthan, and Sanskars."],
-      ["orbit", "Jyotishacharya", "Advanced mastery in Parashari Vedic Astrology, Janmakshar, Kundali Milan, Muhurat, and Vastu Shastra."],
-      ["book-open-text", "Vyakaranacharya", "Paninian Sanskrit grammar scholar ensuring pure Vedic swara and authentic mantra pronunciation."]
+      ["graduation-cap", "Master Degree in Karmakand", "Postgraduate academic qualification in Vedic Karmakand and traditional priesthood sciences.", "Postgraduate Degree", ["Vedic Karmakand", "Pourohitya Shastra", "Shastrokt Vidhi"]],
+      ["award", "Karmakand Bhushan", "Scriptural authority in Vedic rituals, Mahayagnas, Shraut–Smart anushthan, and all 16 Sanskars.", "Shastric Upadhi", ["Mahayagna", "Shraut–Smart Anushthan", "16 Sanskars"]],
+      ["kundali", "Jyotishacharya", "Advanced mastery in Parashari Vedic Astrology, Janmakshar, Kundali Milan, Muhurat, and Vastu Shastra.", "Acharya Upadhi", ["Parashari Jyotish", "Janmakshar & Milan", "Vastu Shastra"]],
+      ["book-open-text", "Vyakaranacharya", "Paninian Sanskrit grammar scholar ensuring pure Vedic swara and authentic mantra pronunciation.", "Acharya Upadhi", ["Paninian Grammar", "Shuddha Vedic Swara", "Mantra Uchcharan"]]
     ],
+
+    carKicker: "Sacred Ceremonies",
+    carTitle: "Glimpses of Yajna & Poojan",
+    carSub: "Authentic Trimekhala Yajna Kunds, Vastu Mandals, and Shastrokt rituals performed by Kandarp Pathak.",
+    carViewAll: "Explore full gallery",
+    videoBadge: "Video",
+    photoBadge: "Photo",
+    galVideos: "Videos",
+    galPhotos: "Photos",
 
     whyTitle: "Why families trust us",
     why: [
@@ -99,7 +110,7 @@ window.KK_I18N = {
     galTitle: "Gallery",
     galSub: "Glimpses of poojas, yagnas and sacred ceremonies.",
     galEmpty: "Photos will be added soon. Jai Shri Krishna!",
-    galCats: { yagna: "Yajna", pooja: "Pooja", sanskar: "Sanskar", shraddha: "Shraddha", jyotish: "Jyotish", katha: "Katha", other: "Other" },
+    galCats: { yagna: "Yajna", shanti: "Vastu & Shanti", pooja: "Pooja", sanskar: "Sanskar", shraddha: "Shraddha", jyotish: "Jyotish", katha: "Katha", other: "Other" },
     close: "Close", prev: "Previous", next: "Next",
 
     footerBless: "॥ Sarve Bhavantu Sukhinah ॥",
@@ -136,14 +147,25 @@ window.KK_I18N = {
     aboutP1: "कंदर्प पाठक ब्राह्मण फलिया, वासद के कर्मकांडी ब्राह्मण हैं, जो सनातन धर्म की वैदिक परंपराओं को जीवित रखने के लिए समर्पित हैं। प्रत्येक यज्ञ, शांति, संस्कार, कथा और श्राद्ध शास्त्रों में बताए अनुसार — शुद्ध संस्कृत मंत्रोच्चार, उचित संकल्प और संपूर्ण विधि के साथ — संपन्न किया जाता है, ताकि हर परिवार को विधि का पूर्ण आध्यात्मिक फल प्राप्त हो।",
     aboutP2: "कर्मकांड के साथ वे ज्योतिष सेवा भी प्रदान करते हैं — जन्माक्षर (जन्म कुंडली), कुंडली मिलान, शुभ मुहूर्त और वास्तुशास्त्र मार्गदर्शन — जिससे परिवार जीवन के महत्वपूर्ण निर्णय ग्रहों के अनुकूल ले सकें।",
 
+    eduKicker: "वैदिक विद्वत्ता एवं शास्त्रीय उपाधियाँ",
     eduTitle: "शैक्षणिक योग्यता एवं उपाधियाँ",
-    eduSub: "पारंपरिक वैदिक शास्त्र अध्ययन द्वारा अर्जित प्रामाणिक उपाधियाँ।",
+    eduSub: "पारंपरिक वैदिक शास्त्र एवं संस्कृत अध्ययन द्वारा अर्जित प्रामाणिक उपाधियाँ।",
+    eduFooter: "प्रत्येक अनुष्ठान में शास्त्रोक्त कर्मकांड विधि, शुद्ध पाणिनीय संस्कृत स्वर एवं शुभ पाराशरी ज्योतिष मुहूर्त का संगम।",
     edu: [
-      ["graduation-cap", "कर्मकांड में मास्टर डिग्री", "वैदिक कर्मकांड एवं पारंपरिक पौरोहित्य विद्या में स्नातकोत्तर (मास्टर) उपाधि।"],
-      ["award", "कर्मकांड भूषण", "वैदिक विधियों, महायज्ञ, श्रौत-स्मार्त अनुष्ठान और संस्कारों में शास्त्रोक्त अधिकार।"],
-      ["orbit", "ज्योतिषाचार्य", "पाराशरी वैदिक ज्योतिष, जन्माक्षर, कुंडली मिलान, मुहूर्त और वास्तुशास्त्र में गहन निपुणता।"],
-      ["book-open-text", "व्याकरणाचार्य", "पाणिनीय संस्कृत व्याकरण के विद्वान, जो शुद्ध वैदिक स्वर और प्रामाणिक मंत्रोच्चार सुनिश्चित करते हैं।"]
+      ["graduation-cap", "कर्मकांड में मास्टर डिग्री", "वैदिक कर्मकांड एवं पारंपरिक पौरोहित्य विद्या में स्नातकोत्तर (मास्टर) उपाधि।", "स्नातकोत्तर उपाधि", ["वैदिक कर्मकांड", "पौरोहित्य शास्त्र", "शास्त्रोक्त विधि"]],
+      ["award", "कर्मकांड भूषण", "वैदिक विधियों, महायज्ञ, श्रौत-स्मार्त अनुष्ठान और षोडश संस्कारों में शास्त्रोक्त अधिकार।", "शास्त्रीय उपाधि", ["महायज्ञ", "श्रौत-स्मार्त अनुष्ठान", "षोडश संस्कार"]],
+      ["kundali", "ज्योतिषाचार्य", "पाराशरी वैदिक ज्योतिष, जन्माक्षर, कुंडली मिलान, मुहूर्त और वास्तुशास्त्र में गहन निपुणता।", "आचार्य उपाधि", ["पाराशरी ज्योतिष", "जन्माक्षर एवं मिलान", "वास्तुशास्त्र"]],
+      ["book-open-text", "व्याकरणाचार्य", "पाणिनीय संस्कृत व्याकरण के विद्वान, जो शुद्ध वैदिक स्वर और प्रामाणिक मंत्रोच्चार सुनिश्चित करते हैं।", "आचार्य उपाधि", ["पाणिनीय व्याकरण", "शुद्ध वैदिक स्वर", "मंत्रोच्चार"]]
     ],
+
+    carKicker: "पावन अनुष्ठान दर्शन",
+    carTitle: "यज्ञ एवं पूजन की झलकियाँ",
+    carSub: "कंदर्प पाठक द्वारा संपन्न प्रामाणिक त्रिमेखला यज्ञ कुंड, वास्तु मंडल एवं शास्त्रोक्त अनुष्ठान।",
+    carViewAll: "संपूर्ण गैलरी देखें",
+    videoBadge: "वीडियो",
+    photoBadge: "फोटो",
+    galVideos: "वीडियो",
+    galPhotos: "फोटो",
 
     whyTitle: "परिवार हम पर विश्वास क्यों करते हैं",
     why: [
@@ -207,7 +229,7 @@ window.KK_I18N = {
     galTitle: "गैलरी",
     galSub: "पूजा, यज्ञ और पवित्र विधियों की झलकियाँ।",
     galEmpty: "फोटो जल्द ही जोड़े जाएँगे। जय श्री कृष्ण!",
-    galCats: { yagna: "यज्ञ", pooja: "पूजा", sanskar: "संस्कार", shraddha: "श्राद्ध", jyotish: "ज्योतिष", katha: "कथा", other: "अन्य" },
+    galCats: { yagna: "यज्ञ", shanti: "वास्तु एवं शांति", pooja: "पूजा", sanskar: "संस्कार", shraddha: "श्राद्ध", jyotish: "ज्योतिष", katha: "कथा", other: "अन्य" },
     close: "बंद करें", prev: "पिछला", next: "अगला",
 
     footerBless: "॥ सर्वे भवन्तु सुखिनः ॥",
@@ -244,14 +266,25 @@ window.KK_I18N = {
     aboutP1: "કંદર્પ પાઠક બ્રાહ્મણ ફળિયું, વાસદના કર્મકાંડી બ્રાહ્મણ છે, જેઓ સનાતન ધર્મની વૈદિક પરંપરાઓને જીવંત રાખવા સમર્પિત છે. દરેક યજ્ઞ, શાંતિ, સંસ્કાર, કથા અને શ્રાદ્ધ શાસ્ત્રોમાં બતાવ્યા મુજબ — શુદ્ધ સંસ્કૃત મંત્રોચ્ચાર, યોગ્ય સંકલ્પ અને સંપૂર્ણ વિધિ સાથે — કરવામાં આવે છે, જેથી દરેક પરિવારને વિધિનું પૂર્ણ આધ્યાત્મિક ફળ મળે.",
     aboutP2: "કર્મકાંડની સાથે તેઓ જ્યોતિષ સેવા પણ આપે છે — જન્માક્ષર, કુંડળી મેળાપક, શુભ મુહૂર્ત અને વાસ્તુશાસ્ત્ર માર્ગદર્શન — જેથી પરિવારો જીવનના મહત્વના નિર્ણયો ગ્રહોને અનુકૂળ રીતે લઈ શકે.",
 
+    eduKicker: "વૈદિક વિદ્વત્તા અને શાસ્ત્રીય ઉપાધિઓ",
     eduTitle: "શૈક્ષણિક લાયકાત અને ઉપાધિઓ",
-    eduSub: "પરંપરાગત વૈદિક શાસ્ત્ર અધ્યયન દ્વારા પ્રાપ્ત કરેલી પ્રામાણિક ઉપાધિઓ.",
+    eduSub: "પરંપરાગત વૈદિક શાસ્ત્ર અને સંસ્કૃત અધ્યયન દ્વારા પ્રાપ્ત કરેલી પ્રામાણિક ઉપાધિઓ.",
+    eduFooter: "દરેક અનુષ્ઠાનમાં શાસ્ત્રોક્ત કર્મકાંડ વિધિ, શુદ્ધ પાણિનીય સંસ્કૃત સ્વર અને શુભ પારાશરી જ્યોતિષ મુહૂર્તનો સંગમ.",
     edu: [
-      ["graduation-cap", "કર્મકાંડમાં માસ્ટર ડિગ્રી", "વૈદિક કર્મકાંડ અને પારંપરિક પૌરોહિત્ય વિદ્યામાં માસ્ટર (અનુસ્નાતક) ઉપાધિ."],
-      ["award", "કર્મકાંડ ભૂષણ", "વૈદિક વિધિઓ, મહાયજ્ઞ, શ્રૌત-સ્માર્ત અનુષ્ઠાન અને સંસ્કારોમાં શાસ્ત્રોક્ત અધિકાર."],
-      ["orbit", "જ્યોતિષાચાર્ય", "પારાશરી વૈદિક જ્યોતિષ, જન્માક્ષર, કુંડળી મેળાપક, મુહૂર્ત અને વાસ્તુશાસ્ત્રમાં ઊંડી નિપુણતા."],
-      ["book-open-text", "વ્યાકરણાચાર્ય", "પાણિનીય સંસ્કૃત વ્યાકરણના વિદ્વાન, જે શુદ્ધ વૈદિક સ્વર અને પ્રામાણિક મંત્રોચ્ચાર સુનિશ્ચિત કરે છે."]
+      ["graduation-cap", "કર્મકાંડમાં માસ્ટર ડિગ્રી", "વૈદિક કર્મકાંડ અને પારંપરિક પૌરોહિત્ય વિદ્યામાં માસ્ટર (અનુસ્નાતક) ઉપાધિ.", "અનુસ્નાતક પદવી", ["વૈદિક કર્મકાંડ", "પૌરોહિત્ય શાસ્ત્ર", "શાસ્ત્રોક્ત વિધિ"]],
+      ["award", "કર્મકાંડ ભૂષણ", "વૈદિક વિધિઓ, મહાયજ્ઞ, શ્રૌત-સ્માર્ત અનુષ્ઠાન અને ષોડશ સંસ્કારોમાં શાસ્ત્રોક્ત અધિકાર.", "શાસ્ત્રીય ઉપાધિ", ["મહાયજ્ઞ", "શ્રૌત-સ્માર્ત અનુષ્ઠાન", "ષોડશ સંસ્કાર"]],
+      ["kundali", "જ્યોતિષાચાર્ય", "પારાશરી વૈદિક જ્યોતિષ, જન્માક્ષર, કુંડળી મેળાપક, મુહૂર્ત અને વાસ્તુશાસ્ત્રમાં ઊંડી નિપુણતા.", "આચાર્ય ઉપાધિ", ["પારાશરી જ્યોતિષ", "જન્માક્ષર અને મેળાપક", "વાસ્તુશાસ્ત્ર"]],
+      ["book-open-text", "વ્યાકરણાચાર્ય", "પાણિનીય સંસ્કૃત વ્યાકરણના વિદ્વાન, જે શુદ્ધ વૈદિક સ્વર અને પ્રામાણિક મંત્રોચ્ચાર સુનિશ્ચિત કરે છે.", "આચાર્ય ઉપાધિ", ["પાણિનીય વ્યાકરણ", "શુદ્ધ વૈદિક સ્વર", "મંત્રોચ્ચાર"]]
     ],
+
+    carKicker: "પાવન અનુષ્ઠાન દર્શન",
+    carTitle: "યજ્ઞ અને પૂજનની ઝલક",
+    carSub: "કંદર્પ પાઠક દ્વારા સંપન્ન પ્રામાણિક ત્રિમેખલા યજ્ઞ કુંડ, વાસ્તુ મંડળ અને શાસ્ત્રોક્ત અનુષ્ઠાન.",
+    carViewAll: "સંપૂર્ણ ગેલેરી જુઓ",
+    videoBadge: "વિડિયો",
+    photoBadge: "ફોટો",
+    galVideos: "વિડિયો",
+    galPhotos: "ફોટો",
 
     whyTitle: "પરિવારો અમારા પર વિશ્વાસ કેમ કરે છે",
     why: [
@@ -315,7 +348,7 @@ window.KK_I18N = {
     galTitle: "ગેલેરી",
     galSub: "પૂજા, યજ્ઞ અને પવિત્ર વિધિઓની ઝલક.",
     galEmpty: "ફોટા ટૂંક સમયમાં ઉમેરાશે. જય શ્રી કૃષ્ણ!",
-    galCats: { yagna: "યજ્ઞ", pooja: "પૂજા", sanskar: "સંસ્કાર", shraddha: "શ્રાદ્ધ", jyotish: "જ્યોતિષ", katha: "કથા", other: "અન્ય" },
+    galCats: { yagna: "યજ્ઞ", shanti: "વાસ્તુ અને શાંતિ", pooja: "પૂજા", sanskar: "સંસ્કાર", shraddha: "શ્રાદ્ધ", jyotish: "જ્યોતિષ", katha: "કથા", other: "અન્ય" },
     close: "બંધ કરો", prev: "પાછળ", next: "આગળ",
 
     footerBless: "॥ સર્વે ભવન્તુ સુખિનઃ ॥",

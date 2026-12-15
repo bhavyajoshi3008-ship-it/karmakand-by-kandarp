@@ -4,23 +4,20 @@ A 4-page, mobile-first website for **Kandarp Pathak, Vasad** in English, Hindi a
 
 | Page | What it shows |
 |------|---------------|
-| Introduction | Hero, About, why families trust us, main seva, WhatsApp enquiry form, contact |
+| Introduction | Hero, 3D animated ceremonies carousel, About, Academic Qualifications showcase, why families trust us, main seva, WhatsApp enquiry form, contact |
 | Karmakand | 48 services in 5 groups (Yajna, Shanti, Sanskar, Path/Katha/Pooja, Shraddha). Search and filter. |
 | Jyotish | 10 Jyotish services, a rashi chakra, rashi name letters, and a kundali request form |
-| Gallery | Photo grid with category filters and a full-screen viewer you can swipe |
+| Gallery | Photo & video grid with category/video filters and a full-screen viewer with video playback & swipe |
 
 There is no build step. Open `index.html` in a browser, or upload the whole folder to any static host (Netlify, GitHub Pages, Firebase Hosting, cPanel and so on).
 
-## Adding gallery photos
-1. Copy photos into the `gallery` folder. Each sub-folder is a category:
-   `gallery\yagna\`, `gallery\pooja\`, `gallery\sanskar\`, `gallery\shraddha\`, `gallery\katha\`, `gallery\jyotish\`
-   (you can also make new folders).
+## Adding gallery photos & videos
+1. Copy photos (`.jpg`, `.png`, `.webp`) or videos (`.mp4`, `.webm`) into the `gallery` folder. Each sub-folder is a category:
+   `gallery\yagna\`, `gallery\shanti\`, `gallery\pooja\`, `gallery\sanskar\`, `gallery\shraddha\`, `gallery\katha\`, `gallery\jyotish\`
+   (you can also make new folders, and optional video posters go in `gallery\posters\`).
 2. Name each file the way you want its caption to read, e.g. `navchandi-yagna-vasad-2026.jpg`.
-3. Double-click **`Update-Gallery.bat`**. It rebuilds `gallery/gallery-data.js`, and the newest photos show first.
+3. Double-click **`Update-Gallery.bat`**. It rebuilds `gallery/gallery-data.js` while preserving existing custom trilingual captions and video posters.
 4. Upload the site again.
-
-> The 3 photos in the gallery now are AI-generated **samples**. Delete them and run `Update-Gallery.bat` once real photos are ready.
-> Smaller photos load faster on phones. Aim for about 1200 px wide.
 
 ## Changing the phone number or default language
 Edit `js/i18n.js` → `KK_CONFIG` (`phone`, `phoneDisplay`, `defaultLang`).

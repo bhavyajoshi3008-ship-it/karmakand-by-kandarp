@@ -1,5 +1,5 @@
 /* =========================================================
-   Karmakand by Kandarp — App (routing, i18n, rendering)
+   Karmakand by Kandarp — App (routing, i18n, carousel, rendering)
    Plain JavaScript, no build step. Works from file:// too.
    ========================================================= */
 (function () {
@@ -11,11 +11,22 @@
   var CATS = window.KK_CATEGORIES;
   var ICONS = window.KK_ICONS || {};
   var ZODIAC = window.KK_ZODIAC || [];
+  var OM_400 = window.KK_OM_400 || "";
   var GALLERY = (window.KK_GALLERY || []).slice();
   var LANGS = ["en", "hi", "gu"];
   var ROUTES = ["home", "karmakand", "jyotish", "gallery"];
   var EXTRA_ICONS = { "chevron-up": '<path d="m18 15-6-6-6 6" />' };
   var TO_TOP_LABEL = { en: "Back to top", hi: "ऊपर जाएँ", gu: "ઉપર જાઓ" };
+  var GAL_CAT_ICONS = {
+    yagna: "havan",
+    shanti: "vastu",
+    pooja: "kalash",
+    sanskar: "gathbandhan",
+    shraddha: "pinda",
+    jyotish: "kundali",
+    katha: "book-open-text",
+    other: "lotus"
+  };
 
   function prefersReducedMotion() {
     return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -35,13 +46,18 @@
     kkQuery: "",
     galCat: "all",
     lbIndex: 0,
-    lbList: []
+    lbList: [],
+    carIdx: 0,
+    carPaused: false
   };
+
+  var dirtyPages = { home: true, karmakand: true, jyotish: true, gallery: true };
+  var idleRenderTimer = null;
 
   /* ---------------- helpers ---------------- */
   function pickLang() {
     var saved = null;
-    var m = /[?&]lang=(en|hi|gu)\b/.exec(location.search);   // e.g. index.html?lang=gu
+    var m = /[?&]lang=(en|hi|gu)\b/.exec(location.search);
     if (m) return m[1];
     try { saved = localStorage.getItem("kk-lang"); } catch (e) {}
     if (saved && LANGS.indexOf(saved) > -1) return saved;
@@ -76,6 +92,8 @@
   function sTitle(s) { return (s[state.lang] || s.en)[0]; }
   function sDesc(s) { return (s[state.lang] || s.en)[1]; }
   function catName(c) { return CATS[c] ? (CATS[c][state.lang] || CATS[c].en) : c; }
+  function isVideo(item) { return !!(item && (item.type === "video" || /\.(mp4|webm|mov)(\?|$)/i.test(item.src || ""))); }
+  function thumbOf(item) { return (item && item.poster) || (item && item.src) || ""; }
   function fmtDate(v) {
     if (!v) return "";
     var p = v.split("-");
@@ -94,15 +112,8 @@
     return t("waHello") + "\n" + t("waAbout") + " *" + sTitle(s) + "*";
   }
   function orn() {
-    return '<div class="orn" aria-hidden="true"><svg class="orn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' +
-      '<path d="M12 3.5C10.4 6.5 10 9.5 12 13.5C14 9.5 13.6 6.5 12 3.5Z"/>' +
-      '<path d="M12 13.5C8.5 13 6.2 10.5 5.8 6.8C8.6 7.4 10.6 9.6 12 13.5Z"/>' +
-      '<path d="M12 13.5C15.5 13 17.8 10.5 18.2 6.8C15.4 7.4 13.4 9.6 12 13.5Z"/>' +
-      '<path d="M11.4 14.8C7.6 15.2 4.6 13.8 3.6 11C6.2 11 8.4 12.2 10.2 14.2"/>' +
-      '<path d="M12.6 14.8C16.4 15.2 19.4 13.8 20.4 11C17.8 11 15.6 12.2 13.8 14.2"/>' +
-      '<path d="M7.5 18.5h9"/>' +
-      '<circle cx="12" cy="18.5" r="1.2" fill="currentColor" stroke="none"/>' +
-      "</svg></div>";
+    return '<div class="orn" aria-hidden="true"><svg class="orn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' +
+      ICONS.lotus + "</svg></div>";
   }
   function footer() {
     return '<footer class="foot">' + orn() +
@@ -145,6 +156,9 @@
     for (var i = 0; i < SERVICES.length; i++) if (SERVICES[i].id === id) return SERVICES[i];
     return null;
   }
+  function selectBox(id, name, innerHtml) {
+    return '<div class="select-wrap"><select id="' + id + '" name="' + name + '">' + innerHtml + '</select><span class="select-chev" aria-hidden="true">' + ic("chevron-down") + "</span></div>";
+  }
 
   /* ---------------- background mandala ---------------- */
   function buildMandala() {
@@ -176,32 +190,40 @@
     var names = t("rashi");
     var g = "";
     for (var i = 0; i < 12; i++) {
-      var ang = i * 30;
-      g += '<line x1="200" y1="78" x2="200" y2="10" stroke="#7a1e0b" stroke-width="1.2" transform="rotate(' + ang + ' 200 200)"/>';
-      var mid = ang + 15;
+      // Center Mesh (i=0) right at 12 o'clock (-15 deg to +15 deg)
+      var ang = i * 30 - 15;
+      g += '<line x1="200" y1="88" x2="200" y2="10" stroke="#7a1e0b" stroke-width="1.15" stroke-opacity=".75" transform="rotate(' + ang + ' 200 200)"/>';
+      var mid = i * 30;
+      var flip = (mid > 95 && mid < 265);
+      var glyphTransform = flip ? "translate(212 49) rotate(180)" : "translate(188 25)";
+      var textTransform = flip ? ' transform="rotate(180 200 68)"' : "";
       g += '<g transform="rotate(' + mid + ' 200 200)">' +
-        '<g transform="translate(188 21)" fill="none" stroke="#8e2306" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + (ZODIAC[i] || "") + "</g>" +
-        '<text x="200" y="65" text-anchor="middle" font-size="12.5" font-weight="700" fill="#4e1203">' + esc(names[i]) + "</text></g>";
+        '<g transform="' + glyphTransform + '" fill="none" stroke="#8e2306" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + (ZODIAC[i] || "") + "</g>" +
+        '<text x="200" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="#4e1203"' + textTransform + ">" + esc(names[i]) + "</text></g>";
     }
     var dots = "";
     for (var k = 0; k < 27; k++) {
       var a = (k * (360 / 27) - 90) * Math.PI / 180;
-      dots += '<circle cx="' + (200 + 112 * Math.cos(a)).toFixed(1) + '" cy="' + (200 + 112 * Math.sin(a)).toFixed(1) + '" r="2.4" fill="#7a1e0b" opacity=".8"/>';
+      dots += '<circle cx="' + (200 + 99 * Math.cos(a)).toFixed(1) + '" cy="' + (200 + 99 * Math.sin(a)).toFixed(1) + '" r="2.1" fill="#7a1e0b" opacity=".82"/>';
     }
     var rays = "";
     for (var r = 0; r < 16; r++) {
-      rays += '<path d="M200 106 L206 122 L194 122Z" fill="#ffd38a" transform="rotate(' + (r * 22.5) + ' 200 200)"/>';
+      rays += '<path d="M200 112 L205 125 L195 125Z" fill="#ffd38a" transform="rotate(' + (r * 22.5) + ' 200 200)"/>';
     }
+    var centerOm = OM_400
+      ? '<path fill="#fff3e0" d="' + OM_400 + '"/>'
+      : '<text x="200" y="230" text-anchor="middle" font-size="82" fill="#fff3e0" font-family="Tiro Devanagari Sanskrit, Noto Serif Devanagari, serif">ॐ</text>';
+
     return '<svg class="wheel" viewBox="0 0 400 400" role="img" aria-label="Rashi chakra">' +
-      '<defs><radialGradient id="wg" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#fff6e3"/><stop offset=".7" stop-color="#ffe0b0"/><stop offset="1" stop-color="#f3b46a"/></radialGradient>' +
+      '<defs><radialGradient id="wg" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#fff7e6"/><stop offset=".7" stop-color="#ffe1b2"/><stop offset="1" stop-color="#f3b46a"/></radialGradient>' +
       '<radialGradient id="cg" cx="45%" cy="40%" r="70%"><stop offset="0" stop-color="#f7a13a"/><stop offset="1" stop-color="#a8320c"/></radialGradient></defs>' +
       '<circle cx="200" cy="200" r="196" fill="url(#wg)" stroke="#7a1e0b" stroke-width="3"/>' +
       '<g class="ring"><circle cx="200" cy="200" r="190" fill="none" stroke="#7a1e0b" stroke-width="1"/>' +
-      '<circle cx="200" cy="200" r="78" fill="none" stroke="#7a1e0b" stroke-width="1.4"/>' + g + dots + "</g>" +
-      '<circle cx="200" cy="200" r="98" fill="none" stroke="#7a1e0b" stroke-width="1" stroke-dasharray="3 4"/>' +
+      '<circle cx="200" cy="200" r="110" fill="none" stroke="#7a1e0b" stroke-width="0.9" stroke-opacity=".5"/>' +
+      '<circle cx="200" cy="200" r="88" fill="none" stroke="#7a1e0b" stroke-width="1.3"/>' + g + dots + "</g>" +
       rays +
-      '<circle cx="200" cy="200" r="72" fill="url(#cg)" stroke="#ffe1b0" stroke-width="3"/>' +
-      '<text x="200" y="232" text-anchor="middle" font-size="86" fill="#fff3e0" font-family="Tiro Devanagari Sanskrit, Noto Serif Devanagari, serif">ॐ</text>' +
+      '<circle cx="200" cy="200" r="70" fill="url(#cg)" stroke="#ffe1b0" stroke-width="3"/>' +
+      centerOm +
       "</svg>";
   }
 
@@ -217,7 +239,7 @@
             revealIO.unobserve(entry.target);
           }
         });
-      }, { rootMargin: "0px 0px 24px 0px", threshold: 0.01 });
+      }, { rootMargin: "0px 0px 36px 0px", threshold: 0.01 });
     }
     return revealIO;
   }
@@ -239,7 +261,7 @@
     var nearBottom = window.scrollY + vh >= document.documentElement.scrollHeight - 40;
     items.forEach(function (el) {
       var r = el.getBoundingClientRect();
-      if ((r.height > 0 || r.width > 0) && (nearBottom || r.top < vh + 24)) {
+      if ((r.height > 0 || r.width > 0) && (nearBottom || r.top < vh + 36)) {
         el.classList.add("in");
         io.unobserve(el);
       } else {
@@ -257,26 +279,305 @@
     var io = revealIO;
     items.forEach(function (el) {
       var r = el.getBoundingClientRect();
-      if ((r.height > 0 || r.width > 0) && (nearBottom || r.top < vh + 24)) {
+      if ((r.height > 0 || r.width > 0) && (nearBottom || r.top < vh + 36)) {
         el.classList.add("in");
         if (io) io.unobserve(el);
       }
     });
   }
 
+  /* ================= FRONT-PAGE ANIMATED 3D PEEK CAROUSEL ================= */
+  var car = {
+    items: [],
+    root: null,
+    timer: null,
+    io: null,
+    inView: true,
+    hovering: false,
+    touching: false,
+    activeVid: null,
+    durPhoto: 5200,
+    durVideo: 7600
+  };
+
+  function getCarouselItems() {
+    var feat = GALLERY.filter(function (g) { return g.featured; });
+    return feat.length ? feat : GALLERY.slice(0, 7);
+  }
+
+  function carouselHtml() {
+    car.items = getCarouselItems();
+    if (!car.items.length) return "";
+    if (state.carIdx >= car.items.length || state.carIdx < 0) state.carIdx = 0;
+
+    var slides = car.items.map(function (g, i) {
+      var cap = capOf(g);
+      var vid = isVideo(g);
+      var catLbl = galCatName(g.cat || "yagna");
+      var badgeIcon = vid ? ic("film") : ic(GAL_CAT_ICONS[g.cat] || "lotus");
+      var mediaLbl = vid ? (t("videoBadge") + (g.duration ? " · " + g.duration : "")) : catLbl;
+
+      return '<article class="car-slide" data-cidx="' + i + '" role="group" aria-roledescription="slide" aria-label="' + esc((i + 1) + " / " + car.items.length + ": " + cap) + '">' +
+        '<button type="button" class="car-card" data-copen="' + i + '" aria-label="' + esc(cap) + '">' +
+          '<img class="car-poster" src="' + esc(thumbOf(g)) + '" alt="' + esc(cap) + '" loading="' + (i <= 1 || i === car.items.length - 1 ? "eager" : "lazy") + '" decoding="async" />' +
+          (vid ? '<div class="car-vid-slot" data-vsrc="' + esc(g.src) + '"></div>' : "") +
+          '<span class="car-badge' + (vid ? " is-vid" : "") + '">' + badgeIcon + "<span>" + esc(mediaLbl) + "</span></span>" +
+          (vid ? '<span class="car-play-pill" aria-hidden="true">' + ic("play") + "</span>" : "") +
+          '<div class="car-caption">' +
+            '<span class="car-cat">' + esc(catLbl) + "</span>" +
+            "<h3>" + esc(cap) + "</h3>" +
+          "</div>" +
+        "</button>" +
+      "</article>";
+    }).join("");
+
+    var dots = car.items.map(function (_, i) {
+      return '<button type="button" class="car-dot" data-cdot="' + i + '" role="tab" aria-label="Slide ' + (i + 1) + '"><span class="car-dot-fill"></span></button>';
+    }).join("");
+
+    return '<section class="sec car-sec reveal" id="homeCarousel">' +
+      '<div class="sec-head">' +
+        '<span class="sec-kicker">' + ic("diya") + "<span>" + esc(t("carKicker")) + "</span></span>" +
+        '<h2 class="sec-title">' + esc(t("carTitle")) + "</h2>" + orn() +
+        '<p class="sec-sub">' + esc(t("carSub")) + "</p>" +
+      "</div>" +
+      '<div class="car-stage-wrap">' +
+        '<button type="button" class="car-arrow car-prev gi gi-sm" aria-label="' + esc(t("prev")) + '">' + ic("chevron-left") + "</button>" +
+        '<div class="car-stage" tabindex="0" aria-label="' + esc(t("carTitle")) + '">' + slides + "</div>" +
+        '<button type="button" class="car-arrow car-next gi gi-sm" aria-label="' + esc(t("next")) + '">' + ic("chevron-right") + "</button>" +
+      "</div>" +
+      '<div class="car-controls">' +
+        '<button type="button" class="car-toggle" id="carToggle" aria-label="Pause">' + ic(state.carPaused ? "play" : "pause") + "</button>" +
+        '<div class="car-dots" role="tablist">' + dots + "</div>" +
+        '<a class="car-all" href="#/gallery"><span>' + esc(t("carViewAll")) + "</span>" + ic("arrow-right") + "</a>" +
+      "</div>" +
+    "</section>";
+  }
+
+  function stopCarVideo() {
+    if (car.activeVid) {
+      try { car.activeVid.pause(); car.activeVid.removeAttribute("src"); car.activeVid.load(); } catch (e) {}
+      if (car.activeVid.parentNode) car.activeVid.parentNode.innerHTML = "";
+      car.activeVid = null;
+    }
+  }
+
+  function syncCarVideo() {
+    stopCarVideo();
+    if (!car.root || state.route !== "home" || !car.inView || document.hidden || prefersReducedMotion()) return;
+    if (!lb || !lb.hidden || sheet.id) return;
+    var item = car.items[state.carIdx];
+    if (!isVideo(item)) return;
+    var slide = $('.car-slide[data-cidx="' + state.carIdx + '"]', car.root);
+    var slot = slide && $(".car-vid-slot", slide);
+    if (!slot) return;
+    var v = document.createElement("video");
+    v.className = "car-live-vid";
+    v.src = item.src;
+    v.muted = true;
+    v.defaultMuted = true;
+    v.loop = true;
+    v.playsInline = true;
+    v.setAttribute("muted", "");
+    v.setAttribute("playsinline", "");
+    v.preload = "auto";
+    v.addEventListener("playing", function () { v.classList.add("playing"); }, { once: true });
+    slot.appendChild(v);
+    car.activeVid = v;
+    var p = v.play();
+    if (p && p.catch) p.catch(function () {});
+  }
+
+  function stopCarTimer() {
+    if (car.timer) { clearTimeout(car.timer); car.timer = null; }
+  }
+
+  function scheduleCarNext() {
+    stopCarTimer();
+    if (!car.root || car.items.length < 2) return;
+    var canRun = !state.carPaused && !car.hovering && !car.touching && car.inView && state.route === "home" && !document.hidden && (!lb || lb.hidden) && !sheet.id && !prefersReducedMotion();
+    car.root.classList.toggle("is-paused", !canRun);
+    if (!canRun) return;
+    var item = car.items[state.carIdx];
+    var wait = isVideo(item) ? car.durVideo : car.durPhoto;
+    car.root.style.setProperty("--car-dur", wait + "ms");
+    car.timer = setTimeout(function () {
+      goCarSlide(state.carIdx + 1, false);
+    }, wait);
+  }
+
+  function layoutCarousel(resetProgress) {
+    if (!car.root || !car.items.length) return;
+    var n = car.items.length;
+    state.carIdx = ((state.carIdx % n) + n) % n;
+    var item = car.items[state.carIdx];
+    var wait = isVideo(item) ? car.durVideo : car.durPhoto;
+    car.root.style.setProperty("--car-dur", wait + "ms");
+
+    $all(".car-slide", car.root).forEach(function (el) {
+      var i = +el.getAttribute("data-cidx");
+      var diff = i - state.carIdx;
+      if (diff > n / 2) diff -= n;
+      if (diff < -n / 2) diff += n;
+      var pos = diff === 0 ? "0" : diff === -1 ? "-1" : diff === 1 ? "1" : diff === -2 ? "-2" : diff === 2 ? "2" : "far";
+      el.setAttribute("data-pos", pos);
+      el.setAttribute("aria-hidden", diff === 0 ? "false" : "true");
+    });
+
+    $all(".car-dot", car.root).forEach(function (d) {
+      var on = +d.getAttribute("data-cdot") === state.carIdx;
+      if (on && resetProgress) {
+        d.classList.remove("on");
+        void d.offsetWidth;
+      }
+      d.classList.toggle("on", on);
+      d.setAttribute("aria-selected", on ? "true" : "false");
+    });
+  }
+
+  function goCarSlide(idx, userInitiated) {
+    if (!car.items.length) return;
+    if (userInitiated) haptic();
+    state.carIdx = ((idx % car.items.length) + car.items.length) % car.items.length;
+    layoutCarousel(true);
+    syncCarVideo();
+    scheduleCarNext();
+  }
+
+  function mountCarousel(homeEl) {
+    stopCarTimer();
+    stopCarVideo();
+    if (car.io) { car.io.disconnect(); car.io = null; }
+    car.root = $("#homeCarousel", homeEl);
+    if (!car.root || !car.items.length) return;
+
+    var prevBtn = $(".car-prev", car.root);
+    var nextBtn = $(".car-next", car.root);
+    var toggleBtn = $("#carToggle", car.root);
+    var stage = $(".car-stage", car.root);
+
+    if (prevBtn) prevBtn.addEventListener("click", function () { goCarSlide(state.carIdx - 1, true); });
+    if (nextBtn) nextBtn.addEventListener("click", function () { goCarSlide(state.carIdx + 1, true); });
+    if (toggleBtn) {
+      toggleBtn.addEventListener("click", function () {
+        haptic();
+        state.carPaused = !state.carPaused;
+        toggleBtn.innerHTML = ic(state.carPaused ? "play" : "pause");
+        toggleBtn.setAttribute("aria-label", state.carPaused ? "Play" : "Pause");
+        layoutCarousel(!state.carPaused);
+        scheduleCarNext();
+      });
+    }
+
+    $all(".car-dot", car.root).forEach(function (d) {
+      d.addEventListener("click", function () { goCarSlide(+d.getAttribute("data-cdot"), true); });
+    });
+
+    $all("[data-copen]", car.root).forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var idx = +btn.getAttribute("data-copen");
+        if (idx !== state.carIdx) {
+          goCarSlide(idx, true);
+        } else {
+          state.lbList = car.items;
+          openLb(idx);
+        }
+      });
+    });
+
+    car.root.addEventListener("mouseenter", function () { car.hovering = true; scheduleCarNext(); });
+    car.root.addEventListener("mouseleave", function () { car.hovering = false; scheduleCarNext(); });
+
+    if (stage) {
+      stage.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowLeft") { e.preventDefault(); goCarSlide(state.carIdx - 1, true); }
+        if (e.key === "ArrowRight") { e.preventDefault(); goCarSlide(state.carIdx + 1, true); }
+      });
+
+      var sx = null, sy = null, dx = 0, locked = null, lastX = 0, lastT = 0, vx = 0;
+      stage.addEventListener("touchstart", function (e) {
+        if (e.touches.length !== 1) return;
+        car.touching = true;
+        scheduleCarNext();
+        sx = lastX = e.touches[0].clientX;
+        sy = e.touches[0].clientY;
+        lastT = performance.now();
+        dx = 0; vx = 0; locked = null;
+      }, { passive: true });
+
+      stage.addEventListener("touchmove", function (e) {
+        if (sx == null || e.touches.length !== 1) return;
+        var x = e.touches[0].clientX, y = e.touches[0].clientY;
+        var now = performance.now(), dt = now - lastT;
+        if (dt > 0) vx = (x - lastX) / dt;
+        lastX = x; lastT = now;
+        dx = x - sx;
+        var dy = y - sy;
+        if (!locked) {
+          if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+          locked = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
+        }
+        if (locked === "x" && e.cancelable) e.preventDefault();
+      }, { passive: false });
+
+      var finishSwipe = function () {
+        car.touching = false;
+        if (sx != null && locked === "x" && (Math.abs(dx) > 38 || Math.abs(vx) > 0.35)) {
+          goCarSlide(state.carIdx + (dx < 0 ? 1 : -1), true);
+        } else {
+          scheduleCarNext();
+        }
+        sx = sy = locked = null; dx = vx = 0;
+      };
+      stage.addEventListener("touchend", finishSwipe, { passive: true });
+      stage.addEventListener("touchcancel", finishSwipe, { passive: true });
+    }
+
+    if (typeof IntersectionObserver !== "undefined") {
+      car.io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          car.inView = en.isIntersecting && en.intersectionRatio > 0.15;
+          if (car.inView) { syncCarVideo(); scheduleCarNext(); }
+          else { stopCarTimer(); stopCarVideo(); }
+        });
+      }, { threshold: [0, 0.15, 0.4] });
+      car.io.observe(car.root);
+    }
+
+    layoutCarousel(true);
+    syncCarVideo();
+    scheduleCarNext();
+  }
+
   /* ================= PAGES ================= */
   function renderHome() {
     var el = $("#page-home");
     var edu = t("edu").map(function (q, i) {
-      return '<div class="leaf edu-card reveal" style="--i:' + (i % 6) + '"><span class="gi saffron">' + ic(q[0]) + '</span><div class="edu-text"><h3>' + esc(q[1]) + "</h3><p>" + esc(q[2]) + "</p></div></div>";
+      var badge = q[3] || "";
+      var tags = Array.isArray(q[4]) ? q[4] : [];
+      var tagsHtml = tags.length
+        ? '<div class="edu-tags">' + tags.map(function (tg) { return '<span class="edu-pill">' + esc(tg) + "</span>"; }).join("") + "</div>"
+        : "";
+      return '<article class="edu-card reveal" style="--i:' + (i % 6) + '">' +
+        '<div class="edu-card-top">' +
+          '<span class="edu-crest"><span class="gi saffron">' + ic(q[0]) + "</span></span>" +
+          (badge ? '<span class="edu-badge">' + ic("sparkles") + "<span>" + esc(badge) + "</span></span>" : "") +
+        "</div>" +
+        '<div class="edu-text">' +
+          "<h3>" + esc(q[1]) + "</h3>" +
+          "<p>" + esc(q[2]) + "</p>" +
+        "</div>" +
+        tagsHtml +
+      "</article>";
     }).join("");
+
     var why = t("why").map(function (w, i) {
       return '<div class="leaf reveal" style="--i:' + (i % 6) + '"><span class="gi">' + ic(w[0]) + "</span><h3>" + esc(w[1]) + "</h3><p>" + esc(w[2]) + "</p></div>";
     }).join("");
     var mainIds = [["navchandi-yagna", "karmakand"], ["vastu-shanti", "karmakand"], ["birth-kundali", "jyotish"], ["vastu-guidance", "jyotish"]];
     var tiles = mainIds.map(function (m, i) {
       var s = findService(m[0]);
-      return '<a class="leaf tile reveal" style="--i:' + (i % 6) + '" href="#/' + m[1] + "?s=" + s.id + '"><span class="gi gi-lg saffron">' + ic(s.ic) + "</span><h3>" + esc(sTitle(s)) + '</h3><span class="go">' + esc(t("nav." + m[1])) + ic("arrow-right") + "</span></a>";
+      return '<a class="leaf tile reveal" style="--i:' + (i % 6) + '" href="#/' + m[1] + "?s=" + s.id + '"><span class="gi gi-lg saffron">' + ic(s.ic) + "</span><h3>" + esc(sTitle(s)) + '</h3><p class="tile-desc">' + esc(sDesc(s)) + '</p><span class="go">' + esc(t("nav." + m[1])) + ic("arrow-right") + "</span></a>";
     }).join("");
     var stats = t("stats").map(function (s, i) {
       return '<div class="leaf stat reveal" style="--i:' + (i % 6) + '"><b>' + esc(s[0]) + "</b><span>" + esc(s[1]) + "</span></div>";
@@ -293,7 +594,7 @@
         "</div>" +
         '<div class="hero-portrait-wrap">' +
           '<button type="button" class="hero-portrait" id="heroPortraitBtn" aria-label="' + esc(portraitLabel) + '">' +
-            '<img src="images/kandarp-pathak.jpg?v=4" alt="' + esc(portraitLabel) + '" width="864" height="1152" fetchpriority="high" decoding="async" />' +
+            '<img src="images/kandarp-pathak.jpg?v=5" alt="' + esc(portraitLabel) + '" width="864" height="1152" fetchpriority="high" decoding="async" />' +
           "</button>" +
         "</div>" +
         '<div class="hero-main">' +
@@ -311,16 +612,28 @@
       "</div>" +
       '<div class="stats">' + stats + "</div>" +
 
+      carouselHtml() +
+
       '<section class="sec reveal">' +
         '<div class="leaf about-card">' +
-          '<div class="about-head"><span class="gi gi-lg">ॐ</span><h2>' + esc(t("aboutTitle")) + "</h2></div>" +
+          '<div class="about-head"><span class="gi gi-lg saffron">' + ic("om") + "</span><h2>" + esc(t("aboutTitle")) + "</h2></div>" +
           "<p>" + esc(t("aboutP1")) + "</p><p>" + esc(t("aboutP2")) + "</p>" +
         "</div>" +
       "</section>" +
 
       '<section class="sec reveal edu-sec">' +
-        '<h2 class="sec-title">' + esc(t("eduTitle")) + "</h2>" + orn() +
-        '<p class="sec-sub">' + esc(t("eduSub")) + '</p><div class="edu-grid">' + edu + "</div>" +
+        '<div class="leaf edu-showcase">' +
+          '<div class="edu-header">' +
+            '<span class="sec-kicker edu-kicker">' + ic("award") + "<span>" + esc(t("eduKicker")) + "</span></span>" +
+            '<h2 class="sec-title">' + esc(t("eduTitle")) + "</h2>" + orn() +
+            '<p class="sec-sub">' + esc(t("eduSub")) + "</p>" +
+          "</div>" +
+          '<div class="edu-grid">' + edu + "</div>" +
+          '<div class="edu-ribbon">' +
+            '<span class="edu-ribbon-ic">' + ic("swastik") + "</span>" +
+            "<p>" + esc(t("eduFooter")) + "</p>" +
+          "</div>" +
+        "</div>" +
       "</section>" +
 
       '<section class="sec"><h2 class="sec-title reveal">' + esc(t("whyTitle")) + "</h2>" + orn() + '<div class="why" style="margin-top:14px">' + why + "</div></section>" +
@@ -333,7 +646,9 @@
           '<div class="form-head"><span class="gi saffron">' + ic("send") + "</span><div><h2>" + esc(t("enquiryTitle")) + "</h2><p>" + esc(t("enquirySub")) + "</p></div></div>" +
           '<form class="form" id="enquiryForm" novalidate>' +
             '<div class="field"><label for="eqName">' + esc(t("fName")) + '</label><input id="eqName" name="name" autocomplete="name" required /></div>' +
-            '<div class="field"><label for="eqService">' + esc(t("fService")) + '</label><select id="eqService" name="service"><option value="">' + esc(t("fServicePick")) + "</option>" + serviceOptions() + '<option value="other">' + esc(t("fOther")) + "</option></select></div>" +
+            '<div class="field"><label for="eqService">' + esc(t("fService")) + "</label>" +
+              selectBox("eqService", "service", '<option value="">' + esc(t("fServicePick")) + "</option>" + serviceOptions() + '<option value="other">' + esc(t("fOther")) + "</option>") +
+            "</div>" +
             '<div class="grid2">' +
               '<div class="field"><label for="eqDate">' + esc(t("fDate")) + '</label><input id="eqDate" name="date" type="date" /></div>' +
               '<div class="field"><label for="eqPlace">' + esc(t("fPlace")) + '</label><input id="eqPlace" name="place" autocomplete="address-level2" /></div>' +
@@ -360,7 +675,7 @@
     var portraitBtn = $("#heroPortraitBtn", el);
     if (portraitBtn) {
       portraitBtn.addEventListener("click", function () {
-        state.lbList = [{ src: "images/kandarp-pathak.jpg?v=4", caption: t("name") + " · " + t("brand") }];
+        state.lbList = [{ src: "images/kandarp-pathak.jpg?v=5", type: "image", caption: t("name") + " · " + t("brand") }];
         openLb(0);
       });
     }
@@ -382,6 +697,9 @@
       if (f.msg.value.trim()) lines.push(t("waMsg") + ": " + f.msg.value.trim());
       openWa(lines.join("\n"));
     });
+
+    mountCarousel(el);
+    dirtyPages.home = false;
     observeReveals(el);
   }
 
@@ -405,7 +723,7 @@
       }).join("");
 
     el.innerHTML =
-      '<div class="page-head"><span class="gi gi-xl saffron">' + ic("flame") + "</span>" +
+      '<div class="page-head"><span class="gi gi-xl saffron">' + ic("havan") + "</span>" +
         '<div class="mangal">' + esc(t("mangal")) + "</div>" +
         '<h1 class="display">' + esc(t("kkTitle")) + "</h1>" + orn() + "<p>" + esc(t("kkSub")) + "</p></div>" +
       '<div class="toolbar">' +
@@ -433,6 +751,8 @@
         b.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
       });
     });
+    dirtyPages.karmakand = false;
+    syncTopbar();
     renderKkList();
   }
   function renderKkList() {
@@ -476,14 +796,15 @@
     }).join("");
 
     el.innerHTML =
-      '<div class="page-head"><div class="mangal">' + esc(t("mangal")) + "</div>" +
+      '<div class="page-head"><span class="gi gi-xl saffron">' + ic("kundali") + "</span>" +
+        '<div class="mangal">' + esc(t("mangal")) + "</div>" +
         '<h1 class="display">' + esc(t("jyTitle")) + "</h1>" + orn() + "<p>" + esc(t("jySub")) + "</p></div>" +
       '<div class="wheel-wrap reveal">' + wheelSvg() + "</div>" +
       '<section class="sec leaf reveal"><div class="about-head"><span class="gi gi-lg saffron">' + ic("sun-moon") + "</span><h2>" + esc(t("jyTitle")) + "</h2></div><p style=\"margin:0\">" + esc(t("jyIntro")) + "</p></section>" +
       '<section class="sec"><div class="svc-grid">' + list.map(svcCard).join("") + "</div></section>" +
       '<section class="sec"><h2 class="sec-title reveal">' + esc(t("rashiTitle")) + "</h2>" + orn() + '<p class="sec-sub reveal">' + esc(t("rashiSub")) + '</p><div class="rashi-grid">' + rashis + "</div></section>" +
       '<section class="sec leaf reveal">' +
-        '<div class="form-head"><span class="gi saffron">' + ic("scroll-text") + "</span><div><h2>" + esc(t("kundliFormTitle")) + "</h2><p>" + esc(t("kundliFormSub")) + "</p></div></div>" +
+        '<div class="form-head"><span class="gi saffron">' + ic("kundali") + "</span><div><h2>" + esc(t("kundliFormTitle")) + "</h2><p>" + esc(t("kundliFormSub")) + "</p></div></div>" +
         '<form class="form" id="kundliForm" novalidate>' +
           '<div class="field"><label for="kfName">' + esc(t("fName")) + '</label><input id="kfName" name="name" autocomplete="name" required /></div>' +
           '<div class="grid2">' +
@@ -491,8 +812,9 @@
             '<div class="field"><label for="kfTob">' + esc(t("fTob")) + '</label><input id="kfTob" name="tob" type="time" /></div>' +
           "</div>" +
           '<div class="field"><label for="kfPob">' + esc(t("fPob")) + '</label><input id="kfPob" name="pob" /></div>' +
-          '<div class="field"><label for="kfService">' + esc(t("fService")) + '</label><select id="kfService" name="service"><option value="">' + esc(t("fServicePick")) + "</option>" +
-            serviceOptions(function (s) { return s.cat === "jyotish"; }) + "</select></div>" +
+          '<div class="field"><label for="kfService">' + esc(t("fService")) + "</label>" +
+            selectBox("kfService", "service", '<option value="">' + esc(t("fServicePick")) + "</option>" + serviceOptions(function (s) { return s.cat === "jyotish"; })) +
+          "</div>" +
           '<div class="field"><label for="kfQ">' + esc(t("fQuestion")) + '</label><textarea id="kfQ" name="q" rows="3"></textarea></div>' +
           '<button class="btn btn-wa btn-block" type="submit">' + waIcon() + "<span>" + esc(t("fSend")) + "</span></button>" +
         "</form>" +
@@ -513,37 +835,69 @@
       if (f.q.value.trim()) lines.push(t("waQuestion") + ": " + f.q.value.trim());
       openWa(lines.join("\n"));
     });
+    dirtyPages.jyotish = false;
     observeReveals(el);
   }
 
-  /* ---------- Gallery ---------- */
+  /* ---------- Gallery (Photos & Videos) ---------- */
   function capOf(item) {
+    if (!item) return "";
     var c = item.caption;
     if (c && typeof c === "object") c = c[state.lang] || c.en || "";
     return c || t("galCats." + item.cat) || "";
   }
   function galCatName(c) {
-    var v = t("galCats")[c];
-    return v || (c.charAt(0).toUpperCase() + c.slice(1)).replace(/[-_]/g, " ");
+    var map = t("galCats") || {};
+    return map[c] || (c.charAt(0).toUpperCase() + c.slice(1)).replace(/[-_]/g, " ");
   }
   function renderGallery() {
     var el = $("#page-gallery");
     var cats = [];
-    GALLERY.forEach(function (g) { if (g.cat && cats.indexOf(g.cat) < 0) cats.push(g.cat); });
-    if (state.galCat !== "all" && cats.indexOf(state.galCat) < 0) state.galCat = "all";
-    var chips = cats.length > 1 ? '<div class="chips" style="justify-content:center">' +
-      '<button type="button" class="chip' + (state.galCat === "all" ? " on" : "") + '" data-gcat="all">' + ic("images") + esc(t("all")) + "</button>" +
-      cats.map(function (c) { return '<button type="button" class="chip' + (state.galCat === c ? " on" : "") + '" data-gcat="' + esc(c) + '">' + esc(galCatName(c)) + "</button>"; }).join("") +
-      "</div>" : "";
+    var videoCount = 0;
+    GALLERY.forEach(function (g) {
+      if (isVideo(g)) videoCount++;
+      if (g.cat && cats.indexOf(g.cat) < 0) cats.push(g.cat);
+    });
+    if (state.galCat !== "all" && state.galCat !== "__video" && cats.indexOf(state.galCat) < 0) {
+      state.galCat = "all";
+    }
 
-    var list = GALLERY.filter(function (g) { return state.galCat === "all" || g.cat === state.galCat; });
-    state.lbList = list;
+    var chips = (cats.length > 1 || videoCount > 0)
+      ? '<div class="chips gal-chips" role="tablist">' +
+          '<button type="button" class="chip' + (state.galCat === "all" ? " on" : "") + '" data-gcat="all">' + ic("images") + esc(t("all")) + ' <span class="n">' + GALLERY.length + "</span></button>" +
+          (videoCount > 0
+            ? '<button type="button" class="chip' + (state.galCat === "__video" ? " on" : "") + '" data-gcat="__video">' + ic("film") + esc(t("galVideos")) + ' <span class="n">' + videoCount + "</span></button>"
+            : "") +
+          cats.map(function (c) {
+            var cnt = GALLERY.filter(function (g) { return g.cat === c; }).length;
+            var cIc = GAL_CAT_ICONS[c] || "lotus";
+            return '<button type="button" class="chip' + (state.galCat === c ? " on" : "") + '" data-gcat="' + esc(c) + '">' + ic(cIc) + esc(galCatName(c)) + ' <span class="n">' + cnt + "</span></button>";
+          }).join("") +
+        "</div>"
+      : "";
+
+    var list = GALLERY.filter(function (g) {
+      if (state.galCat === "all") return true;
+      if (state.galCat === "__video") return isVideo(g);
+      return g.cat === state.galCat;
+    });
+
     var grid = list.length
       ? '<div class="gal-grid">' + list.map(function (g, i) {
           var cap = capOf(g);
-          return '<button type="button" class="gal-item reveal" style="--i:' + (i % 6) + '" data-i="' + i + '" aria-label="' + esc(cap) + '">' +
-            '<img src="' + esc(g.src) + '" alt="' + esc(cap) + '" loading="lazy" decoding="async" />' +
-            (cap ? '<span class="cap">' + esc(cap) + "</span>" : "") + "</button>";
+          var vid = isVideo(g);
+          var catLbl = galCatName(g.cat || "other");
+          return '<button type="button" class="gal-item' + (vid ? " is-video" : "") + ' reveal" style="--i:' + (i % 6) + '" data-i="' + i + '" aria-label="' + esc(cap) + '">' +
+            '<div class="gal-media">' +
+              '<img src="' + esc(thumbOf(g)) + '" alt="' + esc(cap) + '" loading="' + (i < 4 ? "eager" : "lazy") + '" decoding="async" />' +
+              (vid
+                ? '<span class="gal-vid-chip">' + ic("film") + "<span>" + esc(g.duration || t("videoBadge")) + "</span></span>" +
+                  '<span class="gal-play" aria-hidden="true">' + ic("play") + "</span>"
+                : "") +
+              '<span class="gal-cat-chip">' + esc(catLbl) + "</span>" +
+              (cap ? '<span class="cap">' + esc(cap) + "</span>" : "") +
+            "</div>" +
+          "</button>";
         }).join("") + "</div>"
       : '<div class="leaf empty"><span class="gi gi-lg">' + ic("camera") + "</span><p>" + esc(t("galEmpty")) + "</p></div>";
 
@@ -554,7 +908,11 @@
       '<section class="sec" style="margin-top:18px">' + chips + grid + "</section>" + footer();
 
     $all("[data-gcat]", el).forEach(function (b) {
-      b.addEventListener("click", function () { haptic(); state.galCat = b.getAttribute("data-gcat"); renderGallery(); });
+      b.addEventListener("click", function () {
+        haptic();
+        state.galCat = b.getAttribute("data-gcat");
+        renderGallery();
+      });
     });
     $all(".gal-item", el).forEach(function (b) {
       b.addEventListener("click", function () {
@@ -562,16 +920,57 @@
         openLb(+b.getAttribute("data-i"));
       });
     });
+    dirtyPages.gallery = false;
     observeReveals(el);
   }
 
-  /* ---------- Lightbox ---------- */
+  function renderPage(route) {
+    if (route === "home") renderHome();
+    else if (route === "karmakand") renderKarmakand();
+    else if (route === "jyotish") renderJyotish();
+    else if (route === "gallery") renderGallery();
+  }
+
+  function scheduleIdlePages() {
+    if (idleRenderTimer) clearTimeout(idleRenderTimer);
+    var run = function () {
+      idleRenderTimer = null;
+      for (var i = 0; i < ROUTES.length; i++) {
+        var r = ROUTES[i];
+        if (dirtyPages[r] && r !== state.route) {
+          renderPage(r);
+          // Spread remaining pages across separate idle frames to keep main thread 120fps
+          scheduleIdlePages();
+          return;
+        }
+      }
+    };
+    idleRenderTimer = setTimeout(function () {
+      if (window.requestIdleCallback) window.requestIdleCallback(run, { timeout: 600 });
+      else requestAnimationFrame(run);
+    }, 90);
+  }
+
+  /* ---------- Lightbox (Photos & Full-Screen Videos) ---------- */
   var lb = null;
   var lbCloseTimer = null;
   var lbClosing = false;
   var lbTrigger = null;
+
+  function stopLbVideo() {
+    var vid = $("#lbVid");
+    if (!vid) return;
+    try { vid.pause(); } catch (e) {}
+    vid.removeAttribute("src");
+    vid.removeAttribute("poster");
+    try { vid.load(); } catch (e) {}
+    vid.hidden = true;
+  }
+
   function openLb(i) {
     lb = lb || $("#lightbox");
+    stopCarTimer();
+    stopCarVideo();
     if (lbCloseTimer) { clearTimeout(lbCloseTimer); lbCloseTimer = null; }
     lbClosing = false;
     lb.classList.remove("closing", "dragging");
@@ -580,8 +979,8 @@
     if (fig) { fig.style.transform = ""; fig.style.opacity = ""; }
     if (lb.hidden) lbTrigger = document.activeElement;
     state.lbIndex = i;
-    showLb();
     lb.hidden = false;
+    showLb();
     lb.classList.remove("open");
     void lb.offsetWidth;
     lb.classList.add("open");
@@ -596,8 +995,25 @@
     state.lbIndex = (state.lbIndex + list.length) % list.length;
     var item = list[state.lbIndex];
     var img = $("#lbImg");
-    img.src = item.src;
-    img.alt = capOf(item);
+    var vid = $("#lbVid");
+    var isVid = isVideo(item);
+
+    if (isVid && vid) {
+      img.hidden = true;
+      img.removeAttribute("src");
+      vid.hidden = false;
+      if (item.poster) vid.poster = item.poster;
+      else vid.removeAttribute("poster");
+      vid.src = item.src;
+      var p = vid.play();
+      if (p && p.catch) p.catch(function () {});
+    } else {
+      stopLbVideo();
+      img.hidden = false;
+      img.src = item.src;
+      img.alt = capOf(item);
+    }
+
     var multi = list.length > 1;
     $("#lbCap").textContent = capOf(item) + (multi ? "  ·  " + (state.lbIndex + 1) + " / " + list.length : "");
     $(".lb-prev", lb).style.display = multi ? "" : "none";
@@ -605,6 +1021,7 @@
   }
   function closeLb() {
     if (!lb || lb.hidden || lbClosing) return;
+    stopLbVideo();
     var fig = $(".lb-figure", lb);
     var finish = function () {
       lbCloseTimer = null;
@@ -618,6 +1035,7 @@
         document.body.style.overflow = "";
       }
       updateToTop();
+      if (state.route === "home") { syncCarVideo(); scheduleCarNext(); }
       if (lbTrigger && lbTrigger.focus && document.contains(lbTrigger)) lbTrigger.focus({ preventScroll: true });
       lbTrigger = null;
     };
@@ -645,6 +1063,7 @@
     var axis = null, x0 = null, y0 = null, lastX = 0, lastY = 0, lastT = 0, dx = 0, dy = 0, vx = 0, vy = 0;
     lb.addEventListener("touchstart", function (e) {
       if (lbClosing || e.touches.length !== 1) return;
+      if (e.target && e.target.tagName === "VIDEO") return;
       x0 = lastX = e.touches[0].clientX;
       y0 = lastY = e.touches[0].clientY;
       lastT = performance.now();
@@ -740,12 +1159,12 @@
       return '<section class="dsec"><div class="dsec-h"><span class="gi gi-sm saffron">' + ic(icon) + "</span><h3>" + esc(title) + "</h3></div><p>" + esc(text) + "</p></section>";
     };
     $("#sheetBody").innerHTML =
-      '<div class="sheet-head"><span class="gi gi-lg">' + ic(s.ic) + "</span><div>" +
+      '<div class="sheet-head"><span class="gi gi-lg saffron">' + ic(s.ic) + "</span><div>" +
         '<span class="tag">' + esc(catName(s.cat)) + '</span><h2 id="sheetTitle">' + esc(sTitle(s)) + "</h2></div></div>" +
       '<p class="sheet-lead">' + esc(sDesc(s)) + "</p>" + orn() +
-      sec("circle-help", t("whatIs"), d.what) +
-      sec("target", t("whyDone"), d.why) +
-      sec("diya", t("importance"), d.imp) +
+      sec("book-open-text", t("whatIs"), d.what) +
+      sec("compass", t("whyDone"), d.why) +
+      sec("sparkles", t("importance"), d.imp) +
       '<div class="sheet-actions">' +
         '<a class="btn btn-wa" target="_blank" rel="noopener" href="' + esc(waLink(serviceMsg(s))) + '">' + waIcon() + "<span>" + esc(t("book")) + "</span></a>" +
         '<button type="button" class="btn btn-ghost" id="sheetShare">' + ic("share-2") + "<span>" + esc(t("share")) + "</span></button>" +
@@ -756,6 +1175,8 @@
   }
   function showSheet(id) {
     sheet.el = sheet.el || $("#sheet");
+    stopCarTimer();
+    stopCarVideo();
     if (sheet.closeTimer) { clearTimeout(sheet.closeTimer); sheet.closeTimer = null; }
     var wasClosing = sheet.closing;
     sheet.closing = false;
@@ -798,6 +1219,7 @@
         document.body.style.overflow = "";
       }
       updateToTop();
+      if (state.route === "home") { syncCarVideo(); scheduleCarNext(); }
       var card = document.getElementById("svc-" + lastId);
       if (card) { var b = card.querySelector("[data-open]"); if (b) b.focus({ preventScroll: true }); }
     };
@@ -823,7 +1245,6 @@
     $(".sheet-close", sheet.el).addEventListener("click", closeDetail);
     sheet.el.addEventListener("click", function (e) { if (e.target === sheet.el) closeDetail(); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && sheet.id) closeDetail(); });
-    // open from cards (button or tap on the card body)
     document.addEventListener("click", function (e) {
       var btn = e.target.closest("[data-open]");
       if (btn) { e.preventDefault(); openDetail(btn.getAttribute("data-open")); return; }
@@ -831,7 +1252,6 @@
       var card = e.target.closest(".svc.clickable");
       if (card) openDetail(card.getAttribute("data-card"));
     });
-    // velocity-tracked iOS swipe down to close (mobile)
     var dragging = false, y0 = null, lastY = 0, lastT = 0, dy = 0, vy = 0;
     panel.addEventListener("touchstart", function (e) {
       if (window.innerWidth >= 760 || sheet.closing || !e.touches.length) return;
@@ -942,14 +1362,14 @@
       toTop.title = lbl;
     }
   }
-  function renderAll() {
+  function renderActiveAndDeferRest() {
     applyStatic();
-    renderHome();
-    renderKarmakand();
-    renderJyotish();
-    renderGallery();
+    dirtyPages = { home: true, karmakand: true, jyotish: true, gallery: true };
+    var target = ROUTES.indexOf(state.route) > -1 ? state.route : parseHash().route;
+    renderPage(target);
     setTitle();
     if (sheet.id) renderSheet();
+    scheduleIdlePages();
   }
   function setLang(l) {
     if (LANGS.indexOf(l) < 0 || l === state.lang) return;
@@ -958,7 +1378,7 @@
     try { localStorage.setItem("kk-lang", l); } catch (e) {}
     var y = window.scrollY;
     var app = $("#app");
-    renderAll();
+    renderActiveAndDeferRest();
     window.scrollTo(0, y);
     observeReveals($(".page.active"));
     syncLangPill(false);
@@ -968,14 +1388,15 @@
       app.classList.remove("lang-fade");
       void app.offsetWidth;
       app.classList.add("lang-fade");
-      setLang._t = setTimeout(function () { app.classList.remove("lang-fade"); }, 350);
+      setLang._t = setTimeout(function () { app.classList.remove("lang-fade"); }, 320);
     }
     syncTopbar();
     updateScrollUI();
     toast(I18N[l].langName);
   }
   function setTitle() {
-    document.title = (state.route === "home" ? t("brand") : t("pageTitle." + state.route) + " | " + t("brand")) + " – " + t("name");
+    var rt = ROUTES.indexOf(state.route) > -1 ? state.route : "home";
+    document.title = (rt === "home" ? t("brand") : t("pageTitle." + rt) + " | " + t("brand")) + " – " + t("name");
   }
 
   /* ================= Router ================= */
@@ -1000,6 +1421,15 @@
     var changed = r.route !== prevRoute;
     var dir = prevIdx < 0 ? "fade" : (nextIdx > prevIdx ? "fwd" : "back");
     state.route = r.route;
+
+    if (dirtyPages[r.route]) {
+      renderPage(r.route);
+    }
+
+    if (r.route !== "home") {
+      stopCarTimer();
+      stopCarVideo();
+    }
 
     var activePage = null;
     $all(".page").forEach(function (p) {
@@ -1026,6 +1456,12 @@
     setTitle();
     if (r.params.d) showSheet(r.params.d);
     else if (sheet.id) { sheet.pushed = false; hideSheet(); }
+
+    if (r.route === "home" && !r.params.d) {
+      syncCarVideo();
+      scheduleCarNext();
+    }
+
     if (r.params.s) {
       if (r.route === "karmakand" && (state.kkCat !== "all" || state.kkQuery)) {
         state.kkCat = "all"; state.kkQuery = "";
@@ -1051,13 +1487,14 @@
     setTimeout(updateScrollUI, 60);
   }
 
-  /* ---------- unified rAF scroll loop, back-to-top, progress & parallax ---------- */
+  /* ---------- unified rAF scroll loop, back-to-top, progress & GPU parallax ---------- */
   var toTopBtn = null;
   var toTopHideTimer = null;
   var scrollBarEl = null;
   var omGlyphEl = null;
   var topbarH = 56;
   var smoothTopRaf = null;
+  var scrollIdleTimer = null;
 
   function cancelSmoothTop() {
     if (smoothTopRaf) {
@@ -1134,7 +1571,6 @@
   function updateScrollUI() {
     scrollBarEl = scrollBarEl || $("#scrollBar");
     omGlyphEl = omGlyphEl || $(".om-glyph");
-    // Batched reads
     var y = window.scrollY;
     var vh = window.innerHeight || document.documentElement.clientHeight;
     var docH = document.documentElement.scrollHeight;
@@ -1143,7 +1579,6 @@
     var kkTb = state.route === "karmakand" ? $("#page-karmakand .toolbar") : null;
     var kkStuck = kkTb ? (kkTb.getBoundingClientRect().top <= topbarH + 1 && y > 40) : false;
 
-    // Batched writes
     if (kkTb) kkTb.classList.toggle("stuck", kkStuck);
     if (scrollBarEl) {
       scrollBarEl.style.transform = "scaleX(" + pct.toFixed(4) + ")";
@@ -1151,13 +1586,20 @@
     }
     if (omGlyphEl && !prefersReducedMotion()) {
       var omY = -(pct * 18);
-      omGlyphEl.style.setProperty("--om-y", omY.toFixed(2) + "px");
+      omGlyphEl.style.transform = "translate3d(0, calc(-3% + " + omY.toFixed(1) + "px), 0)";
     }
     updateToTop(y);
     revealVisible();
   }
   var scrollTicking = false;
   function onScroll() {
+    if (!document.body.classList.contains("is-scrolling")) {
+      document.body.classList.add("is-scrolling");
+    }
+    clearTimeout(scrollIdleTimer);
+    scrollIdleTimer = setTimeout(function () {
+      document.body.classList.remove("is-scrolling");
+    }, 140);
     if (scrollTicking) return;
     scrollTicking = true;
     requestAnimationFrame(function () {
@@ -1168,6 +1610,21 @@
 
   /* ================= Init ================= */
   function init() {
+    // Resilient auto-retry for transient image connection resets
+    document.addEventListener("error", function (e) {
+      var img = e.target;
+      if (!img || img.tagName !== "IMG") return;
+      var tries = +(img.getAttribute("data-retry") || 0);
+      var orig = img.getAttribute("data-orig-src") || img.getAttribute("src");
+      if (orig && tries < 2) {
+        img.setAttribute("data-orig-src", orig);
+        img.setAttribute("data-retry", String(tries + 1));
+        setTimeout(function () {
+          img.src = orig + (orig.indexOf("?") > -1 ? "&" : "?") + "retry=" + (tries + 1);
+        }, 200 * (tries + 1));
+      }
+    }, true);
+
     buildMandala();
     $all("[data-ic]").forEach(function (el) { el.innerHTML = ic(el.getAttribute("data-ic")); });
     $("#waFab").innerHTML = waIcon();
@@ -1177,10 +1634,15 @@
     $all(".bottom-nav a").forEach(function (a) {
       a.addEventListener("click", haptic);
     });
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) { stopCarTimer(); stopCarVideo(); }
+      else if (state.route === "home") { syncCarVideo(); scheduleCarNext(); }
+    });
     initLightbox();
     initSheet();
     initToTop();
-    renderAll();
+    state.route = parseHash().route;
+    renderActiveAndDeferRest();
     window.addEventListener("hashchange", onRoute);
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", function () {
