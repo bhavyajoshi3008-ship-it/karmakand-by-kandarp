@@ -88,6 +88,19 @@ window.KK_GALLERY = [
     }
   },
   {
+    src: "gallery/yagna/vedic-mandal-dikpal-sthapana-poojan.mp4",
+    poster: "gallery/posters/vedic-mandal-dikpal-sthapana-poojan.jpg",
+    type: "video",
+    duration: "0:34",
+    cat: "yagna",
+    featured: true,
+    caption: {
+      en: "Vedic Mandal Poojan & Dikpal Sthapana",
+      hi: "वैदिक मंडल पूजन एवं दिक्पाल स्थापना",
+      gu: "વૈદિક મંડળ પૂજન અને દિક્પાલ સ્થાપના"
+    }
+  },
+  {
     src: "gallery/yagna/havan-kund.jpg",
     type: "image",
     cat: "yagna",

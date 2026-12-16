@@ -5,6 +5,9 @@ window.KK_CONFIG = {
   phone: "919974283252",          // WhatsApp / call number with country code (no + or spaces)
   phoneDisplay: "+91 99742 83252",
   mapQuery: "Brahman Faliyu, Moti Khadki, Vasad, Anand, Gujarat 388306",
+  instagram: "https://www.instagram.com/kandarp.pathak.7?utm_source=ig_web_button_share_sheet&jplx=ZDNlZDc0MzIxNw==",
+  rangoliInstagram: "https://www.instagram.com/ran.gaa23?utm_source=ig_web_button_share_sheet&avpt=ZDNlZDc0MzIxNw==",
+  facebook: "https://www.facebook.com/profile.php?id=61573359785102",
   defaultLang: "en"               // "en" | "hi" | "gu"
 };
 
@@ -76,6 +79,10 @@ window.KK_I18N = {
     addrLabel: "Address",
     address: "Brahman Faliyu, Near Moti Khadki, Vasad, Gujarat",
     phoneLabel: "Mobile / WhatsApp",
+    socialLabel: "Social Profiles",
+    socIg: "Instagram",
+    socRangoli: "Rangoli",
+    socFb: "Facebook",
     mapBtn: "Open in Maps",
 
     kkTitle: "Karmakand Services",
@@ -195,6 +202,10 @@ window.KK_I18N = {
     addrLabel: "पता",
     address: "ब्राह्मण फलिया, मोटी खडकी के पास, वासद, गुजरात",
     phoneLabel: "मोबाइल / व्हाट्सएप",
+    socialLabel: "सोशल प्रोफाइल",
+    socIg: "इंस्टाग्राम",
+    socRangoli: "रंगोली",
+    socFb: "फेसबुक",
     mapBtn: "मैप में खोलें",
 
     kkTitle: "कर्मकांड सेवाएँ",
@@ -314,6 +325,10 @@ window.KK_I18N = {
     addrLabel: "સરનામું",
     address: "બ્રાહ્મણ ફળિયું, મોટી ખડકી પાસે, વાસદ, ગુજરાત",
     phoneLabel: "મોબાઇલ / વોટ્સએપ",
+    socialLabel: "સોશિયલ પ્રોફાઇલ",
+    socIg: "ઇન્સ્ટાગ્રામ",
+    socRangoli: "રંગોળી",
+    socFb: "ફેસબુક",
     mapBtn: "નકશામાં ખોલો",
 
     kkTitle: "કર્મકાંડ સેવાઓ",

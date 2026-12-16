@@ -662,6 +662,11 @@
           '<div class="contact-list">' +
             '<div class="c-row"><span class="gi gi-sm">' + ic("map-pin") + "</span><div><small>" + esc(t("addrLabel")) + '</small><span class="v">' + esc(t("address")) + "</span></div></div>" +
             '<div class="c-row"><span class="gi gi-sm">' + ic("phone") + "</span><div><small>" + esc(t("phoneLabel")) + '</small><a href="tel:+' + CFG.phone + '">' + esc(CFG.phoneDisplay) + "</a></div></div>" +
+            '<div class="c-row"><span class="gi gi-sm">' + ic("instagram") + "</span><div><small>" + esc(t("socialLabel")) + '</small><div class="c-socials">' +
+              '<a class="c-soc" target="_blank" rel="noopener noreferrer" href="' + esc(CFG.instagram) + '">' + ic("instagram") + "<span>" + esc(t("socIg")) + "</span></a>" +
+              '<a class="c-soc" target="_blank" rel="noopener noreferrer" href="' + esc(CFG.rangoliInstagram) + '">' + ic("instagram") + "<span>" + esc(t("socRangoli")) + " (@ran.gaa23)</span></a>" +
+              '<a class="c-soc" target="_blank" rel="noopener noreferrer" href="' + esc(CFG.facebook) + '">' + ic("facebook") + "<span>" + esc(t("socFb")) + "</span></a>" +
+            "</div></div></div>" +
           "</div>" +
           '<div class="map-box"><iframe src="' + esc(mapEmbed) + '" title="' + esc(t("address")) + '" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>' +
           '<div class="c-actions">' +
