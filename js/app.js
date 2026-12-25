@@ -401,12 +401,15 @@
   function getRevealIO() {
     if (!ANIM_OK) return null;
     if (!revealIO) {
+      var mob = isMobileOrCoarse();
+      var margin = mob ? "240px 0px 140px 0px" : "-10px 0px -10px 0px";
       revealIO = new IntersectionObserver(function (entries) {
         var vh = window.innerHeight || document.documentElement.clientHeight || 800;
+        var fast = document.body.classList.contains("fast-scroll");
         entries.forEach(function (entry) {
           var el = entry.target;
           if (!isInActivePage(el)) return;
-          if (entry.isIntersecting || entry.intersectionRatio > 0) {
+          if (fast || entry.isIntersecting || entry.intersectionRatio > 0) {
             var wasIn = el.classList.contains("in");
             el.removeAttribute("data-exit");
             el.classList.add("in");
@@ -416,12 +419,12 @@
             if (el.classList.contains("flash") || (document.activeElement && el.contains(document.activeElement))) return;
             var r = entry.boundingClientRect;
             if (r.height === 0 && r.width === 0) return;
-            if (r.bottom > 0 && r.top < vh) return;
+            if (r.bottom > -40 && r.top < vh + 40) return;
             el.setAttribute("data-exit", r.top < 0 ? "up" : "down");
             el.classList.remove("in");
           }
         });
-      }, { rootMargin: "-10px 0px -10px 0px", threshold: [0, 0.02] });
+      }, { rootMargin: margin, threshold: mob ? 0 : [0, 0.02] });
     }
     return revealIO;
   }
@@ -440,10 +443,13 @@
     }
     var io = getRevealIO();
     var vh = window.innerHeight || document.documentElement.clientHeight || 800;
+    var mob = isMobileOrCoarse();
+    var topPad = mob ? 240 : 0;
+    var botPad = mob ? 140 : -10;
     var nearBottom = window.scrollY + vh >= document.documentElement.scrollHeight - 40;
     items.forEach(function (el) {
       var r = el.getBoundingClientRect();
-      var onScreen = (r.height > 0 || r.width > 0) && r.bottom > 10 && (nearBottom || r.top < vh - 10);
+      var onScreen = (r.height > 0 || r.width > 0) && r.bottom > -topPad && (nearBottom || r.top < vh + botPad);
       if (onScreen) {
         var wasIn = el.classList.contains("in");
         el.removeAttribute("data-exit");
@@ -456,27 +462,49 @@
       io.observe(el);
     });
   }
-  function revealVisible(root) {
+  function revealVisible(root, forceShowAll) {
     var scope = root || $(".page.active");
     if (!scope || !isInActivePage(scope)) return;
     var items = $all(".reveal", scope);
     if (!items.length) return;
+    if (forceShowAll) {
+      items.forEach(function (el) {
+        el.removeAttribute("data-exit");
+        el.classList.add("in");
+      });
+      return;
+    }
     var vh = window.innerHeight || document.documentElement.clientHeight || 800;
+    var mob = isMobileOrCoarse();
+    var topPad = mob ? 260 : 10;
+    var botPad = mob ? 160 : -10;
     var nearBottom = window.scrollY + vh >= document.documentElement.scrollHeight - 40;
+    var scrollingUp = document.body.classList.contains("scroll-up");
+    var toShow = [];
+    var toHide = [];
     items.forEach(function (el) {
       var r = el.getBoundingClientRect();
       if (r.height === 0 && r.width === 0) return;
-      var inView = r.bottom > 10 && (nearBottom || r.top < vh - 10);
+      var inView = r.bottom > -topPad && (nearBottom || r.top < vh + botPad);
       if (inView) {
-        var wasIn = el.classList.contains("in");
-        el.removeAttribute("data-exit");
-        el.classList.add("in");
-        if (!wasIn && el.classList.contains("stat")) animateStat(el);
-      } else if (!el.classList.contains("flash") && !(document.activeElement && el.contains(document.activeElement))) {
-        el.setAttribute("data-exit", r.top < 0 ? "up" : "down");
-        el.classList.remove("in");
+        toShow.push(el);
+      } else if (!mob || !scrollingUp) {
+        if (!el.classList.contains("flash") && !(document.activeElement && el.contains(document.activeElement))) {
+          toHide.push([el, r.top < 0 ? "up" : "down"]);
+        }
       }
     });
+    for (var i = 0; i < toShow.length; i++) {
+      var showEl = toShow[i];
+      var wasIn = showEl.classList.contains("in");
+      showEl.removeAttribute("data-exit");
+      showEl.classList.add("in");
+      if (!wasIn && showEl.classList.contains("stat")) animateStat(showEl);
+    }
+    for (var j = 0; j < toHide.length; j++) {
+      toHide[j][0].setAttribute("data-exit", toHide[j][1]);
+      toHide[j][0].classList.remove("in");
+    }
   }
 
   /* ================= FRONT-PAGE ANIMATED 3D PEEK CAROUSEL ================= */
@@ -908,7 +936,7 @@
         "</div>" +
         '<div class="hero-portrait-wrap">' +
           '<button type="button" class="hero-portrait" id="heroPortraitBtn" aria-label="' + esc(portraitLabel) + '">' +
-            '<img src="images/kandarp-pathak.jpg?v=13" alt="' + esc(portraitLabel) + '" width="864" height="1152" fetchpriority="high" decoding="async" />' +
+            '<img src="images/kandarp-pathak.jpg?v=14" alt="' + esc(portraitLabel) + '" width="864" height="1152" fetchpriority="high" decoding="async" />' +
           "</button>" +
         "</div>" +
         '<div class="hero-main">' +
@@ -994,7 +1022,7 @@
     var portraitBtn = $("#heroPortraitBtn", el);
     if (portraitBtn) {
       portraitBtn.addEventListener("click", function () {
-        state.lbList = [{ src: "images/kandarp-pathak.jpg?v=13", type: "image", caption: t("name") + " · " + t("brand") }];
+        state.lbList = [{ src: "images/kandarp-pathak.jpg?v=14", type: "image", caption: t("name") + " · " + t("brand") }];
         openLb(0);
       });
     }
@@ -1114,7 +1142,7 @@
     };
     if (animateFilter && !prefersReducedMotion()) {
       box.classList.add("is-filtering");
-      kkFilterTimer = setTimeout(doSwap, 155);
+      kkFilterTimer = setTimeout(doSwap, isMobileOrCoarse() ? 95 : 155);
     } else {
       doSwap();
     }
@@ -1263,7 +1291,7 @@
         var curGrid = $(".gal-grid", el);
         if (curGrid && !prefersReducedMotion()) {
           curGrid.classList.add("is-filtering");
-          renderGallery._ft = setTimeout(swap, 155);
+          renderGallery._ft = setTimeout(swap, isMobileOrCoarse() ? 95 : 155);
         } else {
           swap();
         }
@@ -1907,7 +1935,7 @@
       outgoingPage.removeAttribute("data-dir");
       outgoingPage.setAttribute("data-exit-dir", dir);
       outgoingPage.classList.add("leaving");
-      routeTransitionTimer = setTimeout(activateIncoming, 185);
+      routeTransitionTimer = setTimeout(activateIncoming, isMobileOrCoarse() ? 120 : 185);
     } else {
       activateIncoming();
     }
@@ -2029,20 +2057,48 @@
     updateToTop(y);
   }
   var scrollTicking = false;
+  var lastScrollY = 0;
+  var lastScrollT = 0;
+  var fastScrollTimer = null;
   function onScroll() {
+    var y = window.scrollY;
+    var now = performance.now();
+    var dy = y - lastScrollY;
+    var dt = Math.max(8, now - lastScrollT);
+    var vy = dy / dt;
+    lastScrollY = y;
+    lastScrollT = now;
+
     if (!document.body.classList.contains("is-scrolling")) {
       document.body.classList.add("is-scrolling");
     }
+    var scrollingUp = dy < -1;
+    document.body.classList.toggle("scroll-up", scrollingUp);
+
+    var mob = isMobileOrCoarse();
+    var isFast = mob ? (vy < -0.65 || Math.abs(vy) > 1.35) : (vy < -1.8 || Math.abs(vy) > 2.6);
+    if (isFast) {
+      if (!document.body.classList.contains("fast-scroll")) {
+        document.body.classList.add("fast-scroll");
+      }
+      revealVisible(null, true);
+      clearTimeout(fastScrollTimer);
+      fastScrollTimer = setTimeout(function () {
+        document.body.classList.remove("fast-scroll");
+      }, 170);
+    }
+
     clearTimeout(scrollIdleTimer);
     scrollIdleTimer = setTimeout(function () {
-      document.body.classList.remove("is-scrolling");
+      document.body.classList.remove("is-scrolling", "scroll-up");
       revealVisible();
-    }, 140);
+    }, 110);
     if (scrollTicking) return;
     scrollTicking = true;
     requestAnimationFrame(function () {
       scrollTicking = false;
       updateScrollUI();
+      revealVisible(null, document.body.classList.contains("fast-scroll"));
     });
   }
 
