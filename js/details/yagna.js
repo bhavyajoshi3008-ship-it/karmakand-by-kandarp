@@ -1,4 +1,4 @@
-/* Service details - Yajna (11 services) */
+/* Service details - Yagna (11 services) */
 window.KK_DETAILS = window.KK_DETAILS || {};
 Object.assign(window.KK_DETAILS, {
   "ganesh-yag": {
@@ -22,7 +22,7 @@ Object.assign(window.KK_DETAILS, {
     en: {
       what: "Vishnu Yag is a grand Vedic sacrifice dedicated to Lord Maha Vishnu, the preserver of the universe, accompanied by Goddess Mahalakshmi. Following Kalash, Navagraha and Shaligram or Vishnu pujan, priests chant the Purusha Suktam and Vishnu Sahasranama while offering tulsi, kheer, lotus seeds and cow ghee ahutis into the havan kund.",
       why: "Families perform Vishnu Yag for overall household well-being, harmony among members, gratitude on auspicious milestones, or during Ekadashi, Purnima and Purushottam Maas. It is also chosen when seeking stability in livelihood, relief from deep worries, or blessings for the growth and health of the family lineage.",
-      imp: "In the Puranas, Vishnu is described as the very form of Yajna itself, so honouring him through fire offerings carries immense spiritual merit. Traditionally, Vishnu Yag is believed to purify the home environment, invite the steady grace of Lakshmi and Narayan, and nurture devotion, contentment and dharma."
+      imp: "In the Puranas, Vishnu is described as the very form of Yagna itself, so honouring him through fire offerings carries immense spiritual merit. Traditionally, Vishnu Yag is believed to purify the home environment, invite the steady grace of Lakshmi and Narayan, and nurture devotion, contentment and dharma."
     },
     hi: {
       what: "विष्णु याग सृष्टि के पालनहार भगवान महाविष्णु और माँ महालक्ष्मी को समर्पित एक पावन वैदिक यज्ञ है। इसमें कलश, नवग्रह तथा शालिग्राम या श्रीहरि के पूजन के बाद पुरुषसूक्त और विष्णु सहस्रनाम के मंत्रों के साथ तुलसी, खीर, कमलगट्टा और गौघृत की आहुतियाँ हवन कुंड में दी जाती हैं।",
@@ -71,9 +71,9 @@ Object.assign(window.KK_DETAILS, {
   },
   "maharudra": {
     en: {
-      what: "Maharudra Mahayagna is one of the grandest Vedic Shiva sacrifices, comprising 1,331 recitations of the Rudrashtadhyayi—equal to eleven Laghurudras—carried out over several days in a specially built yajnashala with consecrated kunds and mandaps. Dozens of Vedic priests perform continuous abhishek, japa and grand homa concluding in a collective purnahuti.",
+      what: "Maharudra Mahayagna is one of the grandest Vedic Shiva sacrifices, comprising 1,331 recitations of the Rudrashtadhyayi—equal to eleven Laghurudras—carried out over several days in a specially built yagnashala with consecrated kunds and mandaps. Dozens of Vedic priests perform continuous abhishek, japa and grand homa concluding in a collective purnahuti.",
       why: "It is organized by large families, temples or entire communities for universal welfare, peace in society, gratitude on historic milestones, or to fulfil a deep ancestral vow. Occasionally it is also undertaken to ward off collective calamities, bring good rains and invite divine grace over a whole village or lineage.",
-      imp: "Scriptures place Maharudra among the highest forms of Shaiva yajna, capable of purifying not just the yajman's household but the wider surroundings as well. Participating in or even having darshan of a Maharudra is traditionally believed to earn immense punya, dissolve deep-rooted obstacles and establish lasting peace and dharma."
+      imp: "Scriptures place Maharudra among the highest forms of Shaiva yagna, capable of purifying not just the yajman's household but the wider surroundings as well. Participating in or even having darshan of a Maharudra is traditionally believed to earn immense punya, dissolve deep-rooted obstacles and establish lasting peace and dharma."
     },
     hi: {
       what: "महारुद्र महायज्ञ शिव आराधना के विशालतम वैदिक यज्ञों में से एक है, जिसमें 11 लघुरुद्र के बराबर अर्थात 1,331 रुद्री पाठ कई दिनों तक विशेष यज्ञशाला व कुंड-मंडप में किए जाते हैं। अनेक वैदिक ब्राह्मण मिलकर निरंतर अभिषेक, जप और विशाल हवन करते हुए भव्य पूर्णाहुति संपन्न करते हैं।",
@@ -105,7 +105,7 @@ Object.assign(window.KK_DETAILS, {
   },
   "shri-yag": {
     en: {
-      what: "Shri Yag, also known as Mahalakshmi Yajna, is a sacred Vedic homa dedicated to Goddess Mahalakshmi in her auspicious form as Shri. Built around the sixteen verses of the Rigvedic Shri Suktam and the Kanakadhara Stotra, it includes Shri Yantra pujan and fragrant fire offerings of lotus seeds (kamal gatta), bilva fruit, kheer, honey and pure cow ghee.",
+      what: "Shri Yag, also known as Mahalakshmi Yagna, is a sacred Vedic homa dedicated to Goddess Mahalakshmi in her auspicious form as Shri. Built around the sixteen verses of the Rigvedic Shri Suktam and the Kanakadhara Stotra, it includes Shri Yantra pujan and fragrant fire offerings of lotus seeds (kamal gatta), bilva fruit, kheer, honey and pure cow ghee.",
       why: "Families and business owners arrange Shri Yag on Fridays, Purnima, Dhanteras, Diwali, Akshaya Tritiya, or when launching or expanding a venture. It is also performed during periods of financial strain, stalled payments or debt, seeking steadiness, ethical prosperity and abundance in the home.",
       imp: "In Sanatan Dharma, Goddess Lakshmi signifies not only material wealth but also grace, gratitude, cleanliness and domestic harmony. Traditional texts hold that Shri Yag invites Sthira Lakshmi—steady, dharmic prosperity—while clearing scarcity consciousness and blessing the family with contentment and generosity."
     },
@@ -122,8 +122,8 @@ Object.assign(window.KK_DETAILS, {
   },
   "navchandi-yagna": {
     en: {
-      what: "Navchandi Yajna is a major Shakti anushthan dedicated to Goddess Durga (Chandi), the supreme embodiment of Mahakali, Mahalakshmi and Mahasaraswati. It includes Ganesh, Kalash, Matrika and Navagraha pujan, nine complete recitations of the 700-verse Durga Saptashati, a grand homa with ghee, kheer and herbs, followed by kumari (kanya) pujan and purnahuti.",
-      why: "In Gujarat and across India, families arrange Navchandi Yajna during Chaitra or Shardiya Navratri, to fulfil a family or Kuldevi vow (manata), or after major milestones like a new house or wedding. It is also performed when facing persistent obstacles, fear, legal or financial worries, or severe planetary troubles.",
+      what: "Navchandi Yagna is a major Shakti anushthan dedicated to Goddess Durga (Chandi), the supreme embodiment of Mahakali, Mahalakshmi and Mahasaraswati. It includes Ganesh, Kalash, Matrika and Navagraha pujan, nine complete recitations of the 700-verse Durga Saptashati, a grand homa with ghee, kheer and herbs, followed by kumari (kanya) pujan and purnahuti.",
+      why: "In Gujarat and across India, families arrange Navchandi Yagna during Chaitra or Shardiya Navratri, to fulfil a family or Kuldevi vow (manata), or after major milestones like a new house or wedding. It is also performed when facing persistent obstacles, fear, legal or financial worries, or severe planetary troubles.",
       imp: "According to the Markandeya Purana and Shakta tradition, Navchandi invokes the protective grace of the Divine Mother in her fullest benevolence. It is believed to cleanse deep-seated negativity, shield the household from harm, strengthen courage and devotion, and bring all-round peace and prosperity."
     },
     hi: {
@@ -139,7 +139,7 @@ Object.assign(window.KK_DETAILS, {
   },
   "shatchandi-yagna": {
     en: {
-      what: "Shatchandi Mahayagna is an extraordinary multi-day Shakti sacrifice built around 100 complete recitations of the Durga Saptashati, performed by a group of Vedic priests in a consecrated yajnashala with a specially built kund and mandap. It includes elaborate deity sthapana, daily path, a massive homa, kumari and batuk pujan, and a grand purnahuti.",
+      what: "Shatchandi Mahayagna is an extraordinary multi-day Shakti sacrifice built around 100 complete recitations of the Durga Saptashati, performed by a group of Vedic priests in a consecrated yagnashala with a specially built kund and mandap. It includes elaborate deity sthapana, daily path, a massive homa, kumari and batuk pujan, and a grand purnahuti.",
       why: "Because of its scale, Shatchandi is usually organized by temples, large joint families or communities for collective protection, Kuldevi celebrations, or the fulfilment of an extraordinary vow. It is also undertaken during major turning points when a lineage or town prays for lasting peace, harmony and abundance.",
       imp: "In Shakta scriptures, Shatchandi is revered as one of the highest worships of Adyashakti, uniting the devotion of many priests and devotees in one sacred resolve. Traditionally it is believed to dispel deep-rooted misfortune, uplift the spiritual aura of the entire region and draw the Mother's lasting blessings upon generations."
     },

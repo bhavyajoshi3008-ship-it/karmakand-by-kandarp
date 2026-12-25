@@ -5,7 +5,7 @@ A 4-page, mobile-first website for **Kandarp Pathak, Vasad** in English, Hindi a
 | Page | What it shows |
 |------|---------------|
 | Introduction | Hero, 3D animated ceremonies carousel, About, Academic Qualifications showcase, why families trust us, main seva, WhatsApp enquiry form, contact |
-| Karmakand | 48 services in 5 groups (Yajna, Shanti, Sanskar, Path/Katha/Pooja, Shraddha). Search and filter. |
+| Karmakand | 48 services in 5 groups (Yagna, Shanti, Sanskar, Path/Katha/Pooja, Shraddha). Search and filter. |
 | Jyotish | 10 Jyotish services, a rashi chakra, rashi name letters, and a kundali request form |
 | Gallery | Photo & video grid with category/video filters and a full-screen viewer with video playback & swipe |
 

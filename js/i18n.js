@@ -28,7 +28,7 @@ window.KK_I18N = {
     ctaServices: "View all services",
 
     aboutTitle: "About Kandarp Pathak",
-    aboutP1: "Kandarp Pathak is a Karmakandi Brahmin from Brahman Faliyu, Vasad, devoted to keeping alive the Vedic traditions of Sanatan Dharma. Every yajna, shanti, sanskar, katha and shraddha is performed strictly as prescribed in the scriptures — with pure Sanskrit mantra uchcharan, proper sankalp and the complete vidhi — so that each family receives the full spiritual fruit of the ritual.",
+    aboutP1: "Kandarp Pathak is a Karmakandi Brahmin from Brahman Faliyu, Vasad, devoted to keeping alive the Vedic traditions of Sanatan Dharma. Every yagna, shanti, sanskar, katha and shraddha is performed strictly as prescribed in the scriptures — with pure Sanskrit mantra uchcharan, proper sankalp and the complete vidhi — so that each family receives the full spiritual fruit of the ritual.",
     aboutP2: "Along with Karmakand he offers Jyotish seva — Janmakshar (birth horoscope), Kundali Milan, Shubh Muhurat and Vastu Shastra guidance — helping families take life's important decisions in harmony with the planets.",
 
     eduKicker: "Vedic Vidwat & Shastric Credentials",
@@ -43,8 +43,8 @@ window.KK_I18N = {
     ],
 
     carKicker: "Sacred Ceremonies",
-    carTitle: "Glimpses of Yajna & Poojan",
-    carSub: "Authentic Trimekhala Yajna Kunds, Vastu Mandals, and Shastrokt rituals performed by Kandarp Pathak.",
+    carTitle: "Glimpses of Yagna & Poojan",
+    carSub: "Authentic Trimekhala Yagna Kunds, Vastu Mandals, and Shastrokt rituals performed by Kandarp Pathak.",
     carViewAll: "Explore full gallery",
     videoBadge: "Video",
     photoBadge: "Photo",
@@ -86,7 +86,7 @@ window.KK_I18N = {
     mapBtn: "Open in Maps",
 
     kkTitle: "Karmakand Services",
-    kkSub: "Yajna, shanti, sanskar, katha and shraddha — every vidhi performed as per the shastras.",
+    kkSub: "Yagna, shanti, sanskar, katha and shraddha — every vidhi performed as per the shastras.",
     search: "Search pooja, yagna, shraddha…",
     all: "All",
     results: "services",
@@ -117,7 +117,7 @@ window.KK_I18N = {
     galTitle: "Gallery",
     galSub: "Glimpses of poojas, yagnas and sacred ceremonies.",
     galEmpty: "Photos will be added soon. Jai Shri Krishna!",
-    galCats: { yagna: "Yajna", shanti: "Vastu & Shanti", pooja: "Pooja", sanskar: "Sanskar", shraddha: "Shraddha", jyotish: "Jyotish", katha: "Katha", other: "Other" },
+    galCats: { yagna: "Yagna", shanti: "Vastu & Shanti", pooja: "Pooja", sanskar: "Sanskar", shraddha: "Shraddha", jyotish: "Jyotish", katha: "Katha", other: "Other" },
     close: "Close", prev: "Previous", next: "Next",
 
     footerBless: "॥ Sarve Bhavantu Sukhinah ॥",

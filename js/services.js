@@ -3,7 +3,7 @@
    Each service: id, cat, ic (icon), en/hi/gu: [title, description]
    ========================================================= */
 window.KK_CATEGORIES = {
-  yagna:    { ic: "havan",          en: "Yajna",                  hi: "यज्ञ विभाग",            gu: "યજ્ઞ વિભાગ" },
+  yagna:    { ic: "havan",          en: "Yagna",                  hi: "यज्ञ विभाग",            gu: "યજ્ઞ વિભાગ" },
   shanti:   { ic: "shield-check",   en: "Shanti",                 hi: "शांति विभाग",           gu: "શાંતિ વિભાગ" },
   sanskara: { ic: "kalash",         en: "Sanskar",                hi: "संस्कार विभाग",         gu: "સંસ્કાર વિભાગ" },
   path:     { ic: "book-open-text", en: "Path, Katha & Pooja",    hi: "पाठ, कथा एवं पूजा",      gu: "પાઠ, કથા અને પૂજા" },
@@ -12,9 +12,9 @@ window.KK_CATEGORIES = {
 };
 
 window.KK_SERVICES = [
-  /* ---------------- 1. YAJNA ---------------- */
+  /* ---------------- 1. YAGNA ---------------- */
   { id: "ganesh-yag", cat: "yagna", ic: "swastik",
-    en: ["Ganesh Yag", "Atharvashirsha-infused sacred yajna invoking Lord Ganesha for removal of obstacles and success in every auspicious undertaking."],
+    en: ["Ganesh Yag", "Atharvashirsha-infused sacred yagna invoking Lord Ganesha for removal of obstacles and success in every auspicious undertaking."],
     hi: ["गणेश याग", "निर्विघ्न कार्यसिद्धि, ऋद्धि-सिद्धि प्राप्ति और सर्व विघ्न निवारण हेतु अथर्वशीर्ष संपुटित शास्त्रोक्त गणेश याग।"],
     gu: ["ગણેશ યાગ", "નિર્વિઘ્ન કાર્યસિદ્ધિ, રિદ્ધિ-સિદ્ધિ પ્રાપ્તિ અને સર્વ વિઘ્નહરણ માટે અથર્વશીર્ષ સંપુટિત શાસ્ત્રોક્ત ગણેશ યાગ."] },
   { id: "vishnu-yag", cat: "yagna", ic: "shankh",
@@ -22,7 +22,7 @@ window.KK_SERVICES = [
     hi: ["विष्णु याग", "लक्ष्मी-नारायण कृपा, पारिवारिक सुख-शांति और आरोग्य हेतु पुरुषसूक्त एवं विष्णु सहस्रनाम आहुतियों सहित वेदोक्त यज्ञ।"],
     gu: ["વિષ્ણુ યાગ", "લક્ષ્મી-નારાયણ કૃપા, પારિવારિક સુખ-શાંતિ, આરોગ્ય અને વૈકુંઠ પદ પ્રાપ્તિ અર્થે વેદોક્ત વિષ્ણુ સહસ્રનામ હોમાત્મક યજ્ઞ."] },
   { id: "rudra-yag", cat: "yagna", ic: "trishul",
-    en: ["Rudra Yag", "Vedic Rudra Yajna with Rudrashtadhyayi recitation for relief from chronic illness, fear and planetary troubles."],
+    en: ["Rudra Yag", "Vedic Rudra Yagna with Rudrashtadhyayi recitation for relief from chronic illness, fear and planetary troubles."],
     hi: ["रुद्र याग", "भगवान महादेव की कृपा, असाध्य रोग-पीड़ा से मुक्ति और संकट निवारण हेतु रुद्राष्टाध्यायी मंत्रों सहित होम विधान।"],
     gu: ["રુદ્ર યાગ", "ભગવાન મહાદેવની પરમ કૃપા, અસાધ્ય રોગ-પીડા મુક્તિ અને સંકટ નિવારણ અર્થે રુદ્રાષ્ટાધ્યાયી મંત્રો સાથે હોમ વિધાન."] },
   { id: "laghu-rudra", cat: "yagna", ic: "shivling",
@@ -34,19 +34,19 @@ window.KK_SERVICES = [
     hi: ["महारुद्र महायज्ञ", "1331 रुद्री पाठ, भव्य यज्ञशाला निर्माण और सर्व पाप-कष्ट निवारक सर्वोच्च वैदिक शैव अनुष्ठान।"],
     gu: ["મહારુદ્ર મહાયજ્ઞ", "૧૩૩૧ રુદ્રી પાઠ, ભવ્ય યજ્ઞશાળા નિર્માણ અને સર્વ પાપ-કષ્ટ નિવારક સર્વોચ્ચ વૈદિક શૈવ અનુષ્ઠાન."] },
   { id: "surya-yag", cat: "yagna", ic: "sunrise",
-    en: ["Surya Yag", "Aditya Hridaya and Surya Gayatri yajna for radiant health, eyesight, vitality, government work and fame."],
+    en: ["Surya Yag", "Aditya Hridaya and Surya Gayatri yagna for radiant health, eyesight, vitality, government work and fame."],
     hi: ["सूर्य याग", "तेज, यश, कीर्ति, नेत्र-हृदय आरोग्य और सरकारी कार्यों में सफलता हेतु आदित्य हृदय स्तोत्र एवं सूर्य गायत्री होम।"],
     gu: ["સૂર્ય યાગ", "તેજ, યશ, કીર્તિ, પિતૃદોષ મુક્તિ, નેત્ર-હૃદય આરોગ્ય અને સરકારી કાર્યોમાં સફળતા અર્થે આદિત્ય હૃદય સ્તોત્ર હોમ."] },
   { id: "shri-yag", cat: "yagna", ic: "lotus",
-    en: ["Shri Yag (Mahalakshmi Yajna)", "Shri Suktam and Kanakadhara recitation with lotus-seed and kheer ahutis for lasting wealth, debt relief and Lakshmi kripa."],
+    en: ["Shri Yag (Mahalakshmi Yagna)", "Shri Suktam and Kanakadhara recitation with lotus-seed and kheer ahutis for lasting wealth, debt relief and Lakshmi kripa."],
     hi: ["श्रीयाग (महालक्ष्मी यज्ञ)", "श्रीसूक्त एवं कनकधारा पाठ के साथ कमलगट्टा, गौघृत और खीर की आहुति द्वारा अखंड लक्ष्मी प्राप्ति यज्ञ।"],
     gu: ["શ્રીયાગ - મહાલક્ષ્મી યજ્ઞ", "કનકધારા, શ્રીસૂક્ત ૧૬ ઋચાઓથી કમળકાકડી, ગાયના ઘી અને ખીરની આહુતિ દ્વારા અખંડ લક્ષ્મી પ્રાપ્તિ યજ્ઞ."] },
   { id: "navchandi-yagna", cat: "yagna", ic: "havan", star: true,
-    en: ["Navchandi Yajna", "Grand scripture-based yajna invoking Goddess Durga–Chandi for divine protection, prosperity and removal of all negativity."],
+    en: ["Navchandi Yagna", "Grand scripture-based yagna invoking Goddess Durga–Chandi for divine protection, prosperity and removal of all negativity."],
     hi: ["नवचंडी यज्ञ", "माँ दुर्गा चंडी की कृपा, ग्रहदोष निवारण और सर्वांगीण सुख-समृद्धि हेतु शास्त्रोक्त नवचंडी हवन विधि।"],
     gu: ["નવચંડી યજ્ઞ", "મા દુર્ગા ચંડીની કૃપા, ગ્રહદોષ નિવારણ અને સર્વાંગી સુખ-સમૃદ્ધિ અર્થે શાસ્ત્રોક્ત નવચંડી હવન વિધિ."] },
   { id: "shatchandi-yagna", cat: "yagna", ic: "crown",
-    en: ["Shatchandi Mahayagna", "Supreme Shakti sadhana with 100 recitations of Durga Saptashati, yajnashala and kund-mandap construction and grand homa."],
+    en: ["Shatchandi Mahayagna", "Supreme Shakti sadhana with 100 recitations of Durga Saptashati, yagnashala and kund-mandap construction and grand homa."],
     hi: ["शतचंडी महायज्ञ", "100 चंडी पाठ, भव्य कुंड-मंडप स्थापना और सर्व अमंगल विनाशक सर्वोच्च शक्ति साधना यज्ञ।"],
     gu: ["શતચંડી મહાયજ્ઞ", "૧૦૦ ચંડી પાઠ, ભવ્ય કુંડ-મંડપ સ્થાપના અને સર્વ અમંગળ વિનાશક સર્વોચ્ચ શક્તિ સાધના યજ્ઞ."] },
   { id: "graha-yag", cat: "yagna", ic: "orbit",

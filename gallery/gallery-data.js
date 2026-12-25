@@ -3,27 +3,27 @@
    ========================================================= */
 window.KK_GALLERY = [
   {
-    src: "gallery/yagna/trimekhala-yagna-kund-peeth-sthapana.jpg",
-    type: "image",
-    cat: "yagna",
-    featured: true,
-    caption: {
-      en: "Trimekhala Yajna Kund & Peeth Sthapana",
-      hi: "त्रिमेखला यज्ञ कुंड एवं पीठ स्थापना",
-      gu: "ત્રિમેખલા યજ્ઞ કુંડ અને પીઠ સ્થાપના"
-    }
-  },
-  {
-    src: "gallery/yagna/navchandi-mahayagna-yajnashala.mp4",
-    poster: "gallery/posters/navchandi-mahayagna-yajnashala.jpg",
+    src: "gallery/yagna/navchandi-mahayagna-yagnashala.mp4",
+    poster: "gallery/posters/navchandi-mahayagna-yagnashala.jpg",
     type: "video",
     duration: "0:32",
     cat: "yagna",
     featured: true,
     caption: {
-      en: "Grand Navchandi Mahayagna & Yajnashala",
+      en: "Grand Navchandi Mahayagna & Yagnashala",
       hi: "भव्य नवचंडी महायज्ञ एवं यज्ञशाला दर्शन",
       gu: "ભવ્ય નવચંડી મહાયજ્ઞ અને યજ્ઞશાળા દર્શન"
+    }
+  },
+  {
+    src: "gallery/yagna/trimekhala-yagna-kund-peeth-sthapana.jpg",
+    type: "image",
+    cat: "yagna",
+    featured: true,
+    caption: {
+      en: "Trimekhala Yagna Kund & Peeth Sthapana",
+      hi: "त्रिमेखला यज्ञ कुंड एवं पीठ स्थापना",
+      gu: "ત્રિમેખલા યજ્ઞ કુંડ અને પીઠ સ્થાપના"
     }
   },
   {
@@ -82,7 +82,7 @@ window.KK_GALLERY = [
     cat: "yagna",
     featured: true,
     caption: {
-      en: "Shatkona Yajna Kund & Mandal Peeth Sthapana",
+      en: "Shatkona Yagna Kund & Mandal Peeth Sthapana",
       hi: "षट्कोण यज्ञ कुंड एवं मंडल पीठ स्थापना",
       gu: "ષટ્કોણ યજ્ઞ કુંડ અને મંડળ પીઠ સ્થાપના"
     }
